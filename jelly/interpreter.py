@@ -119,11 +119,17 @@ def div(dividend, divisor, floor = False):
 	return dividend / divisor
 
 def depth(link):
-	if type(link) != list:
+	if link.__class__ != list:
 		return 0
 	if not link:
 		return 1
-	return 1 + max(map(depth, link))
+	d = 0
+	for e in link:
+		if e.__class__ == list:
+			de = depth(e)
+			if de > d:
+				d = de
+	return 1 + d
 
 def diagonals(matrix):
 	shifted = [None] * len(matrix)
@@ -185,7 +191,7 @@ def dyadic_chain(chain, args):
 			ret = monadic_link(chain[0], ret)
 			chain = chain[1:]
 		else:
-			output(ret)
+			1/0; output(ret)
 			ret = niladic_link(chain[0])
 			chain = chain[1:]
 	return ret
@@ -464,10 +470,13 @@ def jelly_uneval_real(number):
 def jellify(element, dirty = False):
 	if element is None:
 		return []
-	if type(element) == str and dirty:
+	t = type(element)
+	if t == str and dirty:
 		return list(element)
-	if type(element) in (int, float, complex) or (type(element) == str and len(element) == 1):
+	if t in (int, float, complex) or (t == str and len(element) == 1):
 		return element
+	if t == list:
+		return [jellify(item, dirty) for item in element]
 	try:
 		return [jellify(item, dirty) for item in element]
 	except:
@@ -622,7 +631,7 @@ def monadic_chain(chain, arg):
 				ret = monadic_link(chain[0], ret)
 				chain = chain[1:]
 		else:
-			output(ret)
+			1/0; output(ret)
 			ret = niladic_link(chain[0])
 			chain = chain[1:]
 	atoms['⁸'].call = larg_save
@@ -1240,7 +1249,7 @@ def untruth_md(indices, shape = None, upper_level = []):
 		return [1 if (upper_level + [i + 1] in indices) else 0 for i in range(shape[-1])]
 
 def variadic_chain(chain, args):
-	args = list(filter(None.__ne__, args))
+	args = [a for a in args if a is not None]
 	larg_save = atoms['⁸'].call
 	rarg_save = atoms['⁹'].call
 	if len(args) == 0:
@@ -1258,7 +1267,7 @@ def variadic_chain(chain, args):
 
 def variadic_link(link, args, flat = False, lflat = False, rflat = False):
 	if link.arity < 0:
-		args = list(filter(None.__ne__, args))
+		args = [a for a in args if a is not None]
 		link.arity = len(args)
 	if link.arity == 0:
 		return niladic_link(link)
