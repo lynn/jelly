@@ -609,19 +609,23 @@ def monadic_chain(chain, arg):
 			init = False
 		if not chain:
 			break
-		if arities(chain[0:2]) == [2, 1]:
+		L = len(chain)
+		a0 = chain[0].arity
+		a1 = chain[1].arity if L > 1 else -1
+		a2 = chain[2].arity if L > 2 else -1
+		if a0 == 2 and a1 == 1:
 			ret = dyadic_link(chain[0], (ret, monadic_link(chain[1], arg)))
 			chain = chain[2:]
-		elif arities(chain[0:2]) == [2, 0]:
+		elif a0 == 2 and a1 == 0:
 			ret = dyadic_link(chain[0], (ret, niladic_link(chain[1])))
 			chain = chain[2:]
-		elif arities(chain[0:2]) == [0, 2]:
+		elif a0 == 0 and a1 == 2:
 			ret = dyadic_link(chain[1], (niladic_link(chain[0]), ret))
 			chain = chain[2:]
-		elif chain[0].arity == 2:
+		elif a0 == 2:
 			ret = dyadic_link(chain[0], (ret, arg))
 			chain = chain[1:]
-		elif chain[0].arity == 1:
+		elif a0 == 1:
 			if not chain[1:] and hasattr(chain[0], 'chain'):
 				arg = ret
 				chain = chain[0].chain
@@ -1250,19 +1254,20 @@ def untruth_md(indices, shape = None, upper_level = []):
 
 def variadic_chain(chain, args):
 	args = [a for a in args if a is not None]
-	larg_save = atoms['⁸'].call
-	rarg_save = atoms['⁹'].call
-	if len(args) == 0:
+	# larg_save = atoms['⁸'].call
+	# rarg_save = atoms['⁹'].call
+	l = len(args)
+	if l == 0:
 		return niladic_chain(chain)
-	if len(args) == 1:
-		atoms['⁸'].call = lambda literal = args[0]: literal
+	if l == 1:
+		# atoms['⁸'].call = lambda literal = args[0]: literal
 		ret = monadic_chain(chain, args[0])
-	if len(args) == 2:
-		atoms['⁸'].call = lambda literal = args[0]: literal
-		atoms['⁹'].call = lambda literal = args[1]: literal
+	if l == 2:
+		# atoms['⁸'].call = lambda literal = args[0]: literal
+		# atoms['⁹'].call = lambda literal = args[1]: literal
 		ret = dyadic_chain(chain, args)
-	atoms['⁸'].call = larg_save
-	atoms['⁹'].call = rarg_save
+	# atoms['⁸'].call = larg_save
+	# atoms['⁹'].call = rarg_save
 	return ret
 
 def variadic_link(link, args, flat = False, lflat = False, rflat = False):
