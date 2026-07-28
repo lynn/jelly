@@ -1,0 +1,45 @@
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The site is web/ with the interpreter alongside it, matching the
+      # layout server.py serves locally: worker.js fetches jelly/*.py
+      # relative to itself, which works at any base path.
+      - name: Assemble site
+        run: |
+          mkdir -p site/jelly
+          cp web/index.html web/worker.js web/runner.py web/docs.json site/
+          cp jelly/__init__.py jelly/utils.py jelly/interpreter.py jelly/dictionary.py site/jelly/
+          touch site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,2546 @@
+{
+ "syntax": [
+  {
+   "name": "Literals",
+   "entries": [
+    {
+     "symbol": " ",
+     "description": "Token separator.",
+     "syntax": "",
+     "name": "space"
+    },
+    {
+     "symbol": "0",
+     "description": "The literal 0.",
+     "syntax": "",
+     "name": "lit0"
+    },
+    {
+     "symbol": "1",
+     "description": "The literal 1.",
+     "syntax": "",
+     "name": "lit1"
+    },
+    {
+     "symbol": "2",
+     "description": "The literal 2.",
+     "syntax": "",
+     "name": "lit2"
+    },
+    {
+     "symbol": "3",
+     "description": "The literal 3.",
+     "syntax": "",
+     "name": "lit3"
+    },
+    {
+     "symbol": "4",
+     "description": "The literal 4.",
+     "syntax": "",
+     "name": "lit4"
+    },
+    {
+     "symbol": "5",
+     "description": "The literal 5.",
+     "syntax": "",
+     "name": "lit5"
+    },
+    {
+     "symbol": "6",
+     "description": "The literal 6.",
+     "syntax": "",
+     "name": "lit6"
+    },
+    {
+     "symbol": "7",
+     "description": "The literal 7.",
+     "syntax": "",
+     "name": "lit7"
+    },
+    {
+     "symbol": "8",
+     "description": "The literal 8.",
+     "syntax": "",
+     "name": "lit8"
+    },
+    {
+     "symbol": "9",
+     "description": "The literal 9.",
+     "syntax": "",
+     "name": "lit9"
+    }
+   ]
+  },
+  {
+   "name": "String literals",
+   "entries": [
+    {
+     "symbol": "“",
+     "description": "Begins a string literal, and separates a list of strings inside a string literal.",
+     "syntax": "<code>“12“34”</code>",
+     "name": "string"
+    },
+    {
+     "symbol": "”",
+     "description": "Terminates a regular string or a list of strings. Without <code>“</code>, a character literal.",
+     "syntax": "<code>“1234”</code>",
+     "name": "string-end"
+    },
+    {
+     "symbol": "»",
+     "description": "Terminates a dictionary-compressed string.",
+     "syntax": "<code>“1234»</code>",
+     "name": "string-dict"
+    },
+    {
+     "symbol": "‘",
+     "description": "Terminates a code-page index list. Jelly's version of <code>ord()</code>.",
+     "syntax": "<code>“12“34‘</code>",
+     "name": "string-ord"
+    },
+    {
+     "symbol": "’",
+     "description": "Terminates a base-250 number.",
+     "syntax": "<code>“1234’</code>",
+     "name": "string-base250"
+    },
+    {
+     "symbol": "⁾",
+     "description": "Begins a 2-char string literal.",
+     "syntax": "<code>⁾12</code>",
+     "name": "string2"
+    },
+    {
+     "symbol": "⁽",
+     "description": "Begins a 2-digit base-250 number. If the number is larger than 31500, subtracts 62850, otherwise adds 750.",
+     "syntax": "<code>⁽12</code>",
+     "name": "num2"
+    }
+   ]
+  },
+  {
+   "name": "Other syntax characters",
+   "entries": [
+    {
+     "symbol": "¶",
+     "description": "Starts a new link.",
+     "syntax": "<code>&lt;link&gt;&lt;newline&gt;&lt;line&gt;</code>",
+     "name": "newline"
+    },
+    {
+     "symbol": "ø",
+     "description": "Starts a separate niladic chain.",
+     "syntax": "<code>ø&lt;link&gt;</code>",
+     "name": "nilchain"
+    },
+    {
+     "symbol": "µ",
+     "description": "Starts a separate monadic chain.",
+     "syntax": "<code>µ&lt;link&gt;</code>",
+     "name": "monchain"
+    },
+    {
+     "symbol": ")",
+     "description": "Equivalent to <code>µ€</code>. Maps the chain to the left over its left argument. Unlike <code>µ</code>, the chain following <code>)</code> retains the same left argument as the chain popped by <code>)</code>.",
+     "syntax": "<code>&lt;link&gt;)</code>",
+     "name": "eachchain"
+    },
+    {
+     "symbol": "ð",
+     "description": "Starts a separate dyadic chain.",
+     "syntax": "<code>ð&lt;link&gt;</code>",
+     "name": "dyadchain"
+    },
+    {
+     "symbol": "ɓ",
+     "description": "Starts a separate dyadic chain with reversed arguments.",
+     "syntax": "<code>ɓ&lt;link&gt;</code>",
+     "name": "dyadchain-reversed"
+    },
+    {
+     "symbol": "ı",
+     "description": "Complex number. Without arguments, <code>1j</code>.",
+     "syntax": "<code>xıy</code>",
+     "name": "imaginary"
+    },
+    {
+     "symbol": "ȷ",
+     "description": "Decimal number, as in <code>2e6</code> for <code>2000000</code>. Without arguments, <code>1000</code>.",
+     "syntax": "<code>xȷy</code>",
+     "name": "exponent"
+    },
+    {
+     "symbol": "-",
+     "description": "Negative number. Without arguments, <code>-1</code>.",
+     "syntax": "<code>-5</code>",
+     "name": "negative"
+    },
+    {
+     "symbol": ".",
+     "description": "Decimal number. Without arguments, <code>0.5</code>.",
+     "syntax": "<code>1.2</code>",
+     "name": "decimal"
+    },
+    {
+     "symbol": ",",
+     "description": "Separate elements of a list. If any of the arguments is not a literal, or spaces separate the arguments, <code>,</code> will be treated as the \"pair\" atom instead.",
+     "syntax": "<code>x,y</code>",
+     "name": "listsep"
+    },
+    {
+     "symbol": "[",
+     "description": "Begins a comma-separated list. Note that <code>[]</code> doesn't work as the empty list, use <code>“”</code> or <code>⁸</code> instead.",
+     "syntax": "<code>[2]</code>",
+     "name": "listopen"
+    },
+    {
+     "symbol": "]",
+     "description": "Ends a comma-separated list.",
+     "syntax": "<code>[2]</code>",
+     "name": "listclose"
+    }
+   ]
+  }
+ ],
+ "atoms": [
+  {
+   "name": "Single-byte nilads",
+   "entries": [
+    {
+     "symbol": "®",
+     "description": "Restore; retrieve the value of the register. Initially 0.",
+     "syntax": "",
+     "name": "register"
+    },
+    {
+     "symbol": "³",
+     "description": "Return the third command line argument (first input) or 100.",
+     "syntax": "",
+     "name": "arg1"
+    },
+    {
+     "symbol": "⁴",
+     "description": "Return the fourth command line argument (second input) or 16.",
+     "syntax": "",
+     "name": "arg2"
+    },
+    {
+     "symbol": "⁵",
+     "description": "Return the fifth command line argument (third input) or 10.",
+     "syntax": "",
+     "name": "arg3"
+    },
+    {
+     "symbol": "⁶",
+     "description": "Return the sixth command line argument (fourth input) or <code>&#x27; &#x27;</code>.",
+     "syntax": "",
+     "name": "arg4"
+    },
+    {
+     "symbol": "⁷",
+     "description": "Return the seventh command line argument (fifth input) or <code>&#x27;\\n&#x27;</code>.",
+     "syntax": "",
+     "name": "arg5"
+    },
+    {
+     "symbol": "⁸",
+     "description": "Return the link's left argument or <code>[]</code>.",
+     "syntax": "",
+     "name": "left"
+    },
+    {
+     "symbol": "⁹",
+     "description": "Return the link's right argument or <code>256</code>.",
+     "syntax": "",
+     "name": "right"
+    },
+    {
+     "symbol": "Ɠ",
+     "description": "Read and evaluate a single line from STDIN.",
+     "syntax": "",
+     "name": "readeval"
+    },
+    {
+     "symbol": "ƈ",
+     "description": "Read a single character from STDIN.",
+     "syntax": "",
+     "name": "readchar"
+    },
+    {
+     "symbol": "ɠ",
+     "description": "Read a single line from STDIN.",
+     "syntax": "",
+     "name": "readline"
+    }
+   ]
+  },
+  {
+   "name": "Single-byte monads",
+   "entries": [
+    {
+     "symbol": "¬",
+     "description": "Logical NOT: if <b>z</b> is zero or empty, then <b>1</b>, else <b>0</b>.",
+     "syntax": "",
+     "name": "not"
+    },
+    {
+     "symbol": "½",
+     "description": "Square root.",
+     "syntax": "",
+     "name": "sqrt"
+    },
+    {
+     "symbol": "!",
+     "description": "Factorial or Pi function.",
+     "syntax": "",
+     "name": "factorial"
+    },
+    {
+     "symbol": "A",
+     "description": "Absolute value.",
+     "syntax": "",
+     "name": "abs"
+    },
+    {
+     "symbol": "B",
+     "description": "Convert from integer to binary.",
+     "syntax": "",
+     "name": "binary"
+    },
+    {
+     "symbol": "C",
+     "description": "Complement; compute <b>1 &minus; z</b>.",
+     "syntax": "",
+     "name": "complement"
+    },
+    {
+     "symbol": "D",
+     "description": "Convert from integer to decimal.",
+     "syntax": "",
+     "name": "digits"
+    },
+    {
+     "symbol": "E",
+     "description": "Check if all elements of <b>z</b> are equal.",
+     "syntax": "",
+     "name": "allequal"
+    },
+    {
+     "symbol": "F",
+     "description": "Flatten list.",
+     "syntax": "",
+     "name": "flatten"
+    },
+    {
+     "symbol": "G",
+     "description": "Attempt to format <b>z</b> as a grid.",
+     "syntax": "",
+     "name": "grid"
+    },
+    {
+     "symbol": "H",
+     "description": "Halve; compute <b>z ÷ 2</b>.",
+     "syntax": "",
+     "name": "halve"
+    },
+    {
+     "symbol": "I",
+     "description": "Increments; compute the differences of consecutive elements of <b>z</b>.",
+     "syntax": "",
+     "name": "deltas"
+    },
+    {
+     "symbol": "J",
+     "description": "Returns <b>[1 … len(z)]</b>.",
+     "syntax": "",
+     "name": "indices"
+    },
+    {
+     "symbol": "K",
+     "description": "Join <b>z</b>, separating by spaces.",
+     "syntax": "",
+     "name": "joinspaces"
+    },
+    {
+     "symbol": "L",
+     "description": "Length.",
+     "syntax": "",
+     "name": "length"
+    },
+    {
+     "symbol": "M",
+     "description": "Return all indices of <b>z</b> that correspond to maximal elements.",
+     "syntax": "",
+     "name": "maxindices"
+    },
+    {
+     "symbol": "N",
+     "description": "Negative; compute <b>&minus;z</b>.",
+     "syntax": "",
+     "name": "negate"
+    },
+    {
+     "symbol": "O",
+     "description": "Ord; cast to number.",
+     "syntax": "",
+     "name": "ord"
+    },
+    {
+     "symbol": "P",
+     "description": "Product of a list.",
+     "syntax": "",
+     "name": "product"
+    },
+    {
+     "symbol": "Q",
+     "description": "Return the unique elements of <b>z</b>, sorted by first appearance.",
+     "syntax": "",
+     "name": "unique"
+    },
+    {
+     "symbol": "R",
+     "description": "Inclusive range <b>[1 … z]</b>.",
+     "syntax": "",
+     "name": "range"
+    },
+    {
+     "symbol": "S",
+     "description": "Sum of a list.",
+     "syntax": "",
+     "name": "sum"
+    },
+    {
+     "symbol": "T",
+     "description": "Return all indices of <b>z</b> that correspond to truthy elements.",
+     "syntax": "",
+     "name": "truthyindices"
+    },
+    {
+     "symbol": "U",
+     "description": "Upend; reverse an array.",
+     "syntax": "",
+     "name": "upend"
+    },
+    {
+     "symbol": "V",
+     "description": "Eval <b>z</b> as Jelly code, with no arguments. If <b>z</b> is a list, it maps Python's <code>str</code> function to all of <b>z</b>'s elements, concatenates them and then eval's the result. Vectorizes at depth 1.",
+     "syntax": "",
+     "name": "eval"
+    },
+    {
+     "symbol": "W",
+     "description": "Wrap; return <code>[z]</code>.",
+     "syntax": "",
+     "name": "wrap"
+    },
+    {
+     "symbol": "X",
+     "description": "Random; choose a random item from <b>z</b> if <b>z</b> is a list, or from 1 to <b>z</b> inclusive if <b>z</b> is a positive integer. If <b>z</b> = 0, return <b>z</b>. Error if <b>z</b> is negative or a decimal.",
+     "syntax": "",
+     "name": "random"
+    },
+    {
+     "symbol": "Y",
+     "description": "Join <b>z</b>, separating by linefeeds.",
+     "syntax": "",
+     "name": "joinlines"
+    },
+    {
+     "symbol": "Z",
+     "description": "Zip; push the array of all columns of <b>z</b>.",
+     "syntax": "",
+     "name": "transpose"
+    },
+    {
+     "symbol": "~",
+     "description": "Bitwise NOT.",
+     "syntax": "",
+     "name": "bitnot"
+    },
+    {
+     "symbol": "°",
+     "description": "Convert <b>z</b> from degrees to radians.",
+     "syntax": "",
+     "name": "toradians"
+    },
+    {
+     "symbol": "¹",
+     "description": "Identity; return <b>z</b>.",
+     "syntax": "",
+     "name": "identity"
+    },
+    {
+     "symbol": "²",
+     "description": "Square.",
+     "syntax": "",
+     "name": "square"
+    },
+    {
+     "symbol": "Ạ",
+     "description": "All; return <b>0</b> if <b>z</b> contains a falsey value, else <b>1</b>.",
+     "syntax": "",
+     "name": "all"
+    },
+    {
+     "symbol": "Ḅ",
+     "description": "Convert from binary to integer.",
+     "syntax": "",
+     "name": "frombinary"
+    },
+    {
+     "symbol": "Ḍ",
+     "description": "Convert from decimal to integer.",
+     "syntax": "",
+     "name": "fromdigits"
+    },
+    {
+     "symbol": "Ẹ",
+     "description": "Any; return <b>1</b> if <b>z</b> contains a truthy value, else <b>0</b>.",
+     "syntax": "",
+     "name": "any"
+    },
+    {
+     "symbol": "Ḥ",
+     "description": "Double; compute <b>2z</b>.",
+     "syntax": "",
+     "name": "double"
+    },
+    {
+     "symbol": "Ị",
+     "description": "Insignificant; return <b>abs(z) ≤ 1</b>.",
+     "syntax": "",
+     "name": "insignificant"
+    },
+    {
+     "symbol": "Ḳ",
+     "description": "Split <b>z</b> at spaces.",
+     "syntax": "",
+     "name": "splitspaces"
+    },
+    {
+     "symbol": "Ḷ",
+     "description": "Lowered range; return <b>[0 … z&minus;1]</b>.",
+     "syntax": "",
+     "name": "range0"
+    },
+    {
+     "symbol": "Ṃ",
+     "description": "Minimum.",
+     "syntax": "",
+     "name": "min"
+    },
+    {
+     "symbol": "Ṇ",
+     "description": "Logical NOT. Does not vectorize.",
+     "syntax": "",
+     "name": "not-flat"
+    },
+    {
+     "symbol": "Ọ",
+     "description": "Chr; cast to character.",
+     "syntax": "",
+     "name": "chr"
+    },
+    {
+     "symbol": "Ṛ",
+     "description": "Reverse <b>z</b>. Does not vectorize.",
+     "syntax": "",
+     "name": "reverse"
+    },
+    {
+     "symbol": "Ṣ",
+     "description": "Sort the list <b>z</b>.",
+     "syntax": "",
+     "name": "sort"
+    },
+    {
+     "symbol": "Ṭ",
+     "description": "Return a Boolean array with <b>1</b>s at the indices in <b>z</b>.",
+     "syntax": "",
+     "name": "untruth"
+    },
+    {
+     "symbol": "Ụ",
+     "description": "Grade the list <b>z</b> up, i.e., sort its indices by their corresponding values.",
+     "syntax": "",
+     "name": "grade"
+    },
+    {
+     "symbol": "Ṿ",
+     "description": "Uneval; right inverse of <code>V</code>.",
+     "syntax": "",
+     "name": "uneval"
+    },
+    {
+     "symbol": "Ẉ",
+     "description": "Get the length of each element of <b>z</b>.",
+     "syntax": "",
+     "name": "lengths"
+    },
+    {
+     "symbol": "Ỵ",
+     "description": "Split <b>z</b> at linefeeds.",
+     "syntax": "",
+     "name": "splitlines"
+    },
+    {
+     "symbol": "Ẓ",
+     "description": "If <b>z</b> is a prime, then <b>1</b>, else <b>0</b> (alias for <code>ÆP</code>).",
+     "syntax": "",
+     "name": "isprime"
+    },
+    {
+     "symbol": "Ȧ",
+     "description": "Any and all; return <b>0</b> if <b>z</b> is empty, or contains a falsey value when flattened, else <b>1</b>.",
+     "syntax": "",
+     "name": "anyandall"
+    },
+    {
+     "symbol": "Ḃ",
+     "description": "Bit; return <code>z % 2</code>.",
+     "syntax": "",
+     "name": "bit"
+    },
+    {
+     "symbol": "Ċ",
+     "description": "Ceil; round <b>z</b> up to the nearest integer. Imag. part for complex <b>z</b>.",
+     "syntax": "",
+     "name": "ceil"
+    },
+    {
+     "symbol": "Ḋ",
+     "description": "Dequeue; return <code>z[1:]</code>.",
+     "syntax": "",
+     "name": "dequeue"
+    },
+    {
+     "symbol": "Ė",
+     "description": "Enumerate; return <code>[ [1,y[1]] , [2,y[2]], ... ]</code>.",
+     "syntax": "",
+     "name": "enumerate"
+    },
+    {
+     "symbol": "Ḟ",
+     "description": "Floor; round <b>z</b> down to the nearest integer. Real part for complex <b>z</b>.",
+     "syntax": "",
+     "name": "floor"
+    },
+    {
+     "symbol": "Ġ",
+     "description": "Group the indices of <b>z</b> by their corresponding values.",
+     "syntax": "",
+     "name": "group"
+    },
+    {
+     "symbol": "Ḣ",
+     "description": "Head; pop and return the first element of <b>z</b>. Modifies <b>z</b>.",
+     "syntax": "",
+     "name": "head"
+    },
+    {
+     "symbol": "İ",
+     "description": "Inverse;Reciprocal; compute <b>1 ÷ z</b>.",
+     "syntax": "",
+     "name": "reciprocal"
+    },
+    {
+     "symbol": "Ṁ",
+     "description": "Maximum.",
+     "syntax": "",
+     "name": "max"
+    },
+    {
+     "symbol": "Ṅ",
+     "description": "Print <b>z</b> and a linefeed. Returns <b>z</b>.",
+     "syntax": "",
+     "name": "println"
+    },
+    {
+     "symbol": "Ȯ",
+     "description": "Print <b>z</b>. Returns <b>z</b>.",
+     "syntax": "",
+     "name": "print"
+    },
+    {
+     "symbol": "Ṗ",
+     "description": "Pop; return <code>z[:-1]</code>.",
+     "syntax": "",
+     "name": "popped"
+    },
+    {
+     "symbol": "Ṙ",
+     "description": "Print a string representation of <b>z</b>, without a linefeed. Returns <b>z</b>.",
+     "syntax": "",
+     "name": "printrepr"
+    },
+    {
+     "symbol": "Ṡ",
+     "description": "Sign of <b>z</b>. Conjugate for complex <b>z</b>.",
+     "syntax": "",
+     "name": "sign"
+    },
+    {
+     "symbol": "Ṫ",
+     "description": "Tail; pop and return the last element of <b>z</b>. Modifies <b>z</b>.",
+     "syntax": "",
+     "name": "tail"
+    },
+    {
+     "symbol": "Ẇ",
+     "description": "Sublists; all non-empty contiguous slices of <b>z</b>.",
+     "syntax": "",
+     "name": "sublists"
+    },
+    {
+     "symbol": "Ẋ",
+     "description": "Shuffle; return a random permutation of <b>z</b>.",
+     "syntax": "",
+     "name": "shuffle"
+    },
+    {
+     "symbol": "Ẏ",
+     "description": "Tighten; dump all lists inside <b>z</b>.",
+     "syntax": "",
+     "name": "tighten"
+    },
+    {
+     "symbol": "Ż",
+     "description": "Prepend <code>0</code> to <b>z</b>. For integers, return <b>[0 … z]</b>.",
+     "syntax": "",
+     "name": "prepend0"
+    },
+    {
+     "symbol": "§",
+     "description": "Sum. Vectorizes at depth 1.",
+     "syntax": "",
+     "name": "sums"
+    },
+    {
+     "symbol": "Ä",
+     "description": "Cumulative sum. Vectorizes at depth 1.",
+     "syntax": "",
+     "name": "cumsums"
+    },
+    {
+     "symbol": "‘",
+     "description": "Increment; compute <b>z + 1</b>.",
+     "syntax": "",
+     "name": "increment"
+    },
+    {
+     "symbol": "’",
+     "description": "Decrement; compute <b>z &minus; 1</b>.",
+     "syntax": "",
+     "name": "decrement"
+    }
+   ]
+  },
+  {
+   "name": "Single-byte dyads",
+   "entries": [
+    {
+     "symbol": "×",
+     "description": "Multiplication.",
+     "syntax": "",
+     "name": "multiply"
+    },
+    {
+     "symbol": "÷",
+     "description": "Floating point division.",
+     "syntax": "",
+     "name": "divide"
+    },
+    {
+     "symbol": "%",
+     "description": "Modulus.",
+     "syntax": "",
+     "name": "mod"
+    },
+    {
+     "symbol": "&",
+     "description": "Bitwise AND.",
+     "syntax": "",
+     "name": "bitand"
+    },
+    {
+     "symbol": "*",
+     "description": "Exponentiation with base <b>x</b>.",
+     "syntax": "",
+     "name": "power"
+    },
+    {
+     "symbol": "+",
+     "description": "Addition.",
+     "syntax": "",
+     "name": "add"
+    },
+    {
+     "symbol": ",",
+     "description": "Pair; return <code>[x, y]</code>.",
+     "syntax": "",
+     "name": "pair"
+    },
+    {
+     "symbol": ":",
+     "description": "Integer division.",
+     "syntax": "",
+     "name": "intdiv"
+    },
+    {
+     "symbol": ";",
+     "description": "Concatenate.",
+     "syntax": "",
+     "name": "concat"
+    },
+    {
+     "symbol": "<",
+     "description": "If <b>x</b> is less than <b>y</b>, then <b>1</b>, else <b>0</b>.",
+     "syntax": "",
+     "name": "less"
+    },
+    {
+     "symbol": "=",
+     "description": "If <b>x</b> equals <b>y</b>, then <b>1</b>, else <b>0</b>. Vectorizes.",
+     "syntax": "",
+     "name": "equal"
+    },
+    {
+     "symbol": ">",
+     "description": "If <b>x</b> is greater than <b>y</b>, then <b>1</b>, else <b>0</b>.",
+     "syntax": "",
+     "name": "greater"
+    },
+    {
+     "symbol": "^",
+     "description": "Bitwise XOR.",
+     "syntax": "",
+     "name": "bitxor"
+    },
+    {
+     "symbol": "_",
+     "description": "Subtraction.",
+     "syntax": "",
+     "name": "subtract"
+    },
+    {
+     "symbol": "a",
+     "description": "Logical AND. Vectorizes with depth 0.",
+     "syntax": "",
+     "name": "and"
+    },
+    {
+     "symbol": "b",
+     "description": "Convert from integer to base <b>y</b>.",
+     "syntax": "",
+     "name": "tobase"
+    },
+    {
+     "symbol": "c",
+     "description": "Combinations; compute xCy.",
+     "syntax": "",
+     "name": "choose"
+    },
+    {
+     "symbol": "d",
+     "description": "Divmod.",
+     "syntax": "",
+     "name": "divmod"
+    },
+    {
+     "symbol": "e",
+     "description": "If <b>x</b> occurs in <b>y</b>, then <b>1</b>, else <b>0</b>.",
+     "syntax": "",
+     "name": "member"
+    },
+    {
+     "symbol": "f",
+     "description": "Filter; remove the elements from <b>x</b> that are not in <b>y</b>.",
+     "syntax": "",
+     "name": "keep"
+    },
+    {
+     "symbol": "g",
+     "description": "Greatest common divisor (GCD, HCF).",
+     "syntax": "",
+     "name": "gcd"
+    },
+    {
+     "symbol": "i",
+     "description": "Find the first index of element <b>y</b> in list <b>x</b>, or <b>0</b>.",
+     "syntax": "",
+     "name": "index"
+    },
+    {
+     "symbol": "j",
+     "description": "Join list <b>x</b> with separator <b>y</b>.",
+     "syntax": "",
+     "name": "join"
+    },
+    {
+     "symbol": "k",
+     "description": "Partition <b>y</b> after truthy indices of <b>x</b>.",
+     "syntax": "",
+     "name": "partition-after"
+    },
+    {
+     "symbol": "l",
+     "description": "Logarithm with base <b>y</b>.",
+     "syntax": "",
+     "name": "log"
+    },
+    {
+     "symbol": "m",
+     "description": "Modular; return every <b>y</b> th element of <b>x</b>. If <b>y</b> is zero, mirror: prepend <b>x</b> to its reverse.",
+     "syntax": "",
+     "name": "modular"
+    },
+    {
+     "symbol": "n",
+     "description": "Not equals. If <b>x</b> equals <b>y</b>, then <b>0</b>, else <b>1</b>. Vectorizes.",
+     "syntax": "",
+     "name": "notequal"
+    },
+    {
+     "symbol": "o",
+     "description": "Logical OR. Vectorizes with depth 0.",
+     "syntax": "",
+     "name": "or"
+    },
+    {
+     "symbol": "p",
+     "description": "Cartesian product.",
+     "syntax": "",
+     "name": "cartesian"
+    },
+    {
+     "symbol": "r",
+     "description": "Inclusive range. Descending if <b>x > y</b>.",
+     "syntax": "",
+     "name": "rangeto"
+    },
+    {
+     "symbol": "s",
+     "description": "Split <b>x</b> into slices of length <b>y</b>.",
+     "syntax": "",
+     "name": "chunks"
+    },
+    {
+     "symbol": "t",
+     "description": "Trim all elements of <b>y</b> from both sides of <b>x</b>.",
+     "syntax": "",
+     "name": "trim"
+    },
+    {
+     "symbol": "v",
+     "description": "Eval <b>x</b> as Jelly code, with argument <b>y</b>.",
+     "syntax": "",
+     "name": "evalwith"
+    },
+    {
+     "symbol": "w",
+     "description": "Find the first index of sublist <b>y</b> within list <b>x</b>, or <b>0</b>.",
+     "syntax": "",
+     "name": "findsub"
+    },
+    {
+     "symbol": "x",
+     "description": "Times; repeat the elements of <b>x</b> <b>y</b> times.",
+     "syntax": "",
+     "name": "repeatitems"
+    },
+    {
+     "symbol": "y",
+     "description": "Translate the elements of <b>y</b> according to the mapping in <b>x</b>.",
+     "syntax": "",
+     "name": "translate"
+    },
+    {
+     "symbol": "z",
+     "description": "Zip; transpose <b>x</b> with filler <b>y</b>.",
+     "syntax": "",
+     "name": "zipfill"
+    },
+    {
+     "symbol": "|",
+     "description": "Bitwise OR.",
+     "syntax": "",
+     "name": "bitor"
+    },
+    {
+     "symbol": "⁼",
+     "description": "Equals. Does not vectorize.",
+     "syntax": "",
+     "name": "equal-flat"
+    },
+    {
+     "symbol": "⁻",
+     "description": "Not equals. Does not vectorize.",
+     "syntax": "",
+     "name": "notequal-flat"
+    },
+    {
+     "symbol": "ạ",
+     "description": "Absolute difference.",
+     "syntax": "",
+     "name": "absdiff"
+    },
+    {
+     "symbol": "ḅ",
+     "description": "Convert from base <b>y</b> to integer.",
+     "syntax": "",
+     "name": "frombase"
+    },
+    {
+     "symbol": "ḍ",
+     "description": "If <b>x</b> divides <b>y</b>, then <b>1</b>, else <b>0</b>.",
+     "syntax": "",
+     "name": "divides"
+    },
+    {
+     "symbol": "ẹ",
+     "description": "Return the indices of all occurrences of <b>y</b> in <b>x</b>.",
+     "syntax": "",
+     "name": "occurrences"
+    },
+    {
+     "symbol": "ḥ",
+     "description": "Jelly hash function. <b>x</b> contains a magic number (akin to a salt, can also be a base-250 compressed integer as a string) concatenated with a collection of values. If there are more than two items in <b>x</b>, all but the first are concatenated into a single collection. If there are two items and the second is a number <b>N</b>, the range <b>[1,N]</b> is used as the collection. <b>y</b> is the input to the hash function. Depending on the resulting hash, an item from the collection is returned.",
+     "syntax": "",
+     "name": "hash"
+    },
+    {
+     "symbol": "ị",
+     "description": "Return the element of <b>y</b> at index <b>x % len(y)</b>. If <b>floor(x)</b> and <b>ceil(x)</b> aren't equal, return the elements of <b>y</b> at indices <b>floor(x) % len(y)</b> and <b>ceil(x) % len(y)</b>.",
+     "syntax": "",
+     "name": "at"
+    },
+    {
+     "symbol": "ḷ",
+     "description": "Left argument; return <b>x</b>.",
+     "syntax": "",
+     "name": "leftarg"
+    },
+    {
+     "symbol": "ṃ",
+     "description": "Base decompression; convert <b>x</b> to base length(<b>y</b>) then index into <b>y</b>.",
+     "syntax": "",
+     "name": "basedecompress"
+    },
+    {
+     "symbol": "ọ",
+     "description": "Order, multiplicity, valuation; how many times is <b>x</b> divisible by <b>y</b>?",
+     "syntax": "",
+     "name": "valuation"
+    },
+    {
+     "symbol": "ṛ",
+     "description": "Right argument; return <b>y</b>.",
+     "syntax": "",
+     "name": "rightarg"
+    },
+    {
+     "symbol": "ṣ",
+     "description": "Split list <b>x</b> at occurrences of <b>y</b>.",
+     "syntax": "",
+     "name": "splitat"
+    },
+    {
+     "symbol": "ṭ",
+     "description": "Tack; append <b>x</b> to <b>y</b>.",
+     "syntax": "",
+     "name": "tack"
+    },
+    {
+     "symbol": "ȧ",
+     "description": "Logical AND. Does not vectorize.",
+     "syntax": "",
+     "name": "and-flat"
+    },
+    {
+     "symbol": "ḃ",
+     "description": "Convert from integer to bijective base <b>y</b>.",
+     "syntax": "",
+     "name": "tobijective"
+    },
+    {
+     "symbol": "ċ",
+     "description": "Count the occurrences of <b>y</b> in <b>x</b>.",
+     "syntax": "",
+     "name": "count"
+    },
+    {
+     "symbol": "ḋ",
+     "description": "Dot product of two vectors (real/complex). Right pads the shorter argument with <code>0</code>.",
+     "syntax": "",
+     "name": "dot"
+    },
+    {
+     "symbol": "ḟ",
+     "description": "Filter; remove the elements from <b>x</b> that are in <b>y</b>.",
+     "syntax": "",
+     "name": "remove"
+    },
+    {
+     "symbol": "ḣ",
+     "description": "Head; return <code>x[:y]</code>.",
+     "syntax": "",
+     "name": "take"
+    },
+    {
+     "symbol": "ṁ",
+     "description": "Mold; reshape the content of <b>x</b> like the content of <b>y</b>. Reuses the content of <b>x</b> if necessary.",
+     "syntax": "",
+     "name": "mold"
+    },
+    {
+     "symbol": "ȯ",
+     "description": "Logical OR. Does not vectorize.",
+     "syntax": "",
+     "name": "or-flat"
+    },
+    {
+     "symbol": "ṗ",
+     "description": "Cartesian power.",
+     "syntax": "",
+     "name": "cartpower"
+    },
+    {
+     "symbol": "ṙ",
+     "description": "Rotate <b>x</b> <b>y</b> units to the left.",
+     "syntax": "",
+     "name": "rotate"
+    },
+    {
+     "symbol": "ṡ",
+     "description": "Return all (overlapping) slices of length <b>y</b> of <b>x</b>.",
+     "syntax": "",
+     "name": "windows"
+    },
+    {
+     "symbol": "ṫ",
+     "description": "Tail; return <code>x[y - 1:]</code>.",
+     "syntax": "",
+     "name": "tailfrom"
+    },
+    {
+     "symbol": "ẇ",
+     "description": "Sublist exists; return <b>1</b> if <b>x</b> is a contiguous sublist of <b>y</b>, else <b>0</b>.",
+     "syntax": "",
+     "name": "hassublist"
+    },
+    {
+     "symbol": "ẋ",
+     "description": "Repeat list <b>x</b> <b>y</b> times.",
+     "syntax": "",
+     "name": "repeat"
+    },
+    {
+     "symbol": "ż",
+     "description": "Zip; interleave <b>x</b> and <b>y</b>.",
+     "syntax": "",
+     "name": "interleave"
+    },
+    {
+     "symbol": "«",
+     "description": "Minimum of <b>x</b> and <b>y</b>.",
+     "syntax": "",
+     "name": "min2"
+    },
+    {
+     "symbol": "»",
+     "description": "Maximum of <b>x</b> and <b>y</b>.",
+     "syntax": "",
+     "name": "max2"
+    }
+   ]
+  },
+  {
+   "name": "<code>Ø</code> atoms (assorted nilads)",
+   "entries": [
+    {
+     "symbol": "Ø½",
+     "description": "Yield <code>[1, 2]</code>.",
+     "syntax": "",
+     "name": "onetwo"
+    },
+    {
+     "symbol": "Ø%",
+     "description": "Yield <code>4294967296</code> (<b>2<sup>32</sup></b>).",
+     "syntax": "",
+     "name": "two32"
+    },
+    {
+     "symbol": "Ø(",
+     "description": "Parentheses; yield <code>&#x27;()&#x27;</code>.",
+     "syntax": "",
+     "name": "parens"
+    },
+    {
+     "symbol": "Ø+",
+     "description": "Signs; yield <code>[1, -1]</code>.",
+     "syntax": "",
+     "name": "plusminus"
+    },
+    {
+     "symbol": "Ø-",
+     "description": "Signs; yield <code>[-1, 1]</code>.",
+     "syntax": "",
+     "name": "minusplus"
+    },
+    {
+     "symbol": "Ø.",
+     "description": "Bits; yield <code>[0, 1]</code>.",
+     "syntax": "",
+     "name": "bits"
+    },
+    {
+     "symbol": "Ø0",
+     "description": "Zeroes; yield <code>[0, 0]</code>.",
+     "syntax": "",
+     "name": "zeros"
+    },
+    {
+     "symbol": "Ø1",
+     "description": "Ones; yield <code>[1, 1]</code>.",
+     "syntax": "",
+     "name": "ones"
+    },
+    {
+     "symbol": "Ø2",
+     "description": "Twos; yield <code>[2, 2]</code>.",
+     "syntax": "",
+     "name": "twos"
+    },
+    {
+     "symbol": "Ø<",
+     "description": "Angle brackets; yield <code>&#x27;&lt;&gt;&#x27;</code>.",
+     "syntax": "",
+     "name": "anglebrackets"
+    },
+    {
+     "symbol": "ØA",
+     "description": "Alphabet; yield <code>&#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZ&#x27;</code>.",
+     "syntax": "",
+     "name": "alphabet-upper"
+    },
+    {
+     "symbol": "ØB",
+     "description": "Base digits; yield <code>&#x27;0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz&#x27;</code>.",
+     "syntax": "",
+     "name": "basedigits"
+    },
+    {
+     "symbol": "ØḄ",
+     "description": "Consonants; yield <code>&#x27;bcdfghjklmnpqrstvwxyz&#x27;</code>.",
+     "syntax": "",
+     "name": "consonants-lower"
+    },
+    {
+     "symbol": "ØḂ",
+     "description": "Consonants; yield <code>&#x27;BCDFGHJKLMNPQRSTVWXYZ&#x27;</code>.",
+     "syntax": "",
+     "name": "consonants-upper"
+    },
+    {
+     "symbol": "ØC",
+     "description": "Consonants; yield <code>&#x27;BCDFGHJKLMNPQRSTVWXYZbcdfghjklmnpqrstvwxyz&#x27;</code>.",
+     "syntax": "",
+     "name": "consonants"
+    },
+    {
+     "symbol": "ØD",
+     "description": "Digits; yield <code>&#x27;0123456789&#x27;</code>.",
+     "syntax": "",
+     "name": "digitchars"
+    },
+    {
+     "symbol": "ØH",
+     "description": "Hexadecimal digits; yield <code>&#x27;0123456789ABCDEF&#x27;</code>.",
+     "syntax": "",
+     "name": "hexdigits-upper"
+    },
+    {
+     "symbol": "ØJ",
+     "description": "Yield Jelly's codepage.",
+     "syntax": "",
+     "name": "codepage"
+    },
+    {
+     "symbol": "ØP",
+     "description": "Pi",
+     "syntax": "",
+     "name": "pi"
+    },
+    {
+     "symbol": "ØQ",
+     "description": "Qwerty; yield <code>[&#x27;QWERTYUIOP&#x27;, &#x27;ASDFGHJKL&#x27;, &#x27;ZXCVBNM&#x27;]</code>.",
+     "syntax": "",
+     "name": "qwerty-upper"
+    },
+    {
+     "symbol": "ØV",
+     "description": "Yield <code>&#x27;ṘV&#x27;</code> (a cheat for writing a quine.)",
+     "syntax": "",
+     "name": "quine"
+    },
+    {
+     "symbol": "ØW",
+     "description": "Word; yield <code>&#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_&#x27;</code>",
+     "syntax": "",
+     "name": "wordchars"
+    },
+    {
+     "symbol": "ØY",
+     "description": "Consonants; yield <code>&#x27;BCDFGHJKLMNPQRSTVWXZbcdfghjklmnpqrstvwxz&#x27;</code>.",
+     "syntax": "",
+     "name": "consonants-noy"
+    },
+    {
+     "symbol": "Ø[",
+     "description": "Square brackets; yield <code>&#x27;[]&#x27;</code>.",
+     "syntax": "",
+     "name": "squarebrackets"
+    },
+    {
+     "symbol": "Ø^",
+     "description": "Slashes; yield <code>&#x27;/\\&#x27;</code>",
+     "syntax": "",
+     "name": "slashes"
+    },
+    {
+     "symbol": "Øa",
+     "description": "Alphabet; yield <code>&#x27;abcdefghijklmnopqrstuvwxyz&#x27;</code>.",
+     "syntax": "",
+     "name": "alphabet"
+    },
+    {
+     "symbol": "Øb",
+     "description": "Base64 digits; yield <code>&#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&#x27;</code>",
+     "syntax": "",
+     "name": "base64digits"
+    },
+    {
+     "symbol": "Øc",
+     "description": "Vowels; yield <code>&#x27;AEIOUaeiou&#x27;</code>.",
+     "syntax": "",
+     "name": "vowels"
+    },
+    {
+     "symbol": "Øe",
+     "description": "Euler's number",
+     "syntax": "",
+     "name": "euler"
+    },
+    {
+     "symbol": "Øh",
+     "description": "Hexadecimal digits; yield <code>&#x27;0123456789abcdef&#x27;</code>.",
+     "syntax": "",
+     "name": "hexdigits"
+    },
+    {
+     "symbol": "Øp",
+     "description": "Phi (golden ratio)",
+     "syntax": "",
+     "name": "phi"
+    },
+    {
+     "symbol": "Øq",
+     "description": "Qwerty; yield <code>[&#x27;qwertyuiop&#x27;, &#x27;asdfghjkl&#x27;, &#x27;zxcvbnm&#x27;]</code>.",
+     "syntax": "",
+     "name": "qwerty"
+    },
+    {
+     "symbol": "Øv",
+     "description": "Yield <code>&#x27;Ṙv&#x27;</code>.",
+     "syntax": "",
+     "name": "quine-lower"
+    },
+    {
+     "symbol": "Øy",
+     "description": "Vowels; yield <code>&#x27;AEIOUYaeiouy&#x27;</code>.",
+     "syntax": "",
+     "name": "vowelsy"
+    },
+    {
+     "symbol": "Ø{",
+     "description": "Curly brackets; yield <code>&#x27;{}&#x27;</code>.",
+     "syntax": "",
+     "name": "curlybrackets"
+    },
+    {
+     "symbol": "Ø°",
+     "description": "Yield <code>360</code>.",
+     "syntax": "",
+     "name": "deg360"
+    },
+    {
+     "symbol": "Ø⁵",
+     "description": "Yield <code>250</code> (Jelly's integer compression base).",
+     "syntax": "",
+     "name": "base250"
+    },
+    {
+     "symbol": "Ø⁷",
+     "description": "Yield <code>128</code> (<b>2<sup>7</sup></b>).",
+     "syntax": "",
+     "name": "two7"
+    },
+    {
+     "symbol": "ØẠ",
+     "description": "Alphabet; yield <code>&#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz&#x27;</code>.",
+     "syntax": "",
+     "name": "alphabet-both"
+    },
+    {
+     "symbol": "ØỴ",
+     "description": "Consonants; yield <code>&#x27;bcdfghjklmnpqrstvwxz&#x27;</code>.",
+     "syntax": "",
+     "name": "consonants-noy-lower"
+    },
+    {
+     "symbol": "Øẹ",
+     "description": "Vowels; yield <code>&#x27;aeiou&#x27;</code>.",
+     "syntax": "",
+     "name": "vowels-lower"
+    },
+    {
+     "symbol": "Øỵ",
+     "description": "Vowels; yield <code>&#x27;aeiouy&#x27;</code>.",
+     "syntax": "",
+     "name": "vowelsy-lower"
+    },
+    {
+     "symbol": "ØṖ",
+     "description": "Yield the set of printable ASCII chars.",
+     "syntax": "",
+     "name": "printable"
+    },
+    {
+     "symbol": "ØẎ",
+     "description": "Consonants; yield <code>&#x27;BCDFGHJKLMNPQRSTVWXZ&#x27;</code>.",
+     "syntax": "",
+     "name": "consonants-noy-upper"
+    },
+    {
+     "symbol": "Øė",
+     "description": "Vowels; yield <code>&#x27;AEIOU&#x27;</code>.",
+     "syntax": "",
+     "name": "vowels-upper"
+    },
+    {
+     "symbol": "Øẏ",
+     "description": "Vowels; yield <code>&#x27;AEIOUY&#x27;</code>.",
+     "syntax": "",
+     "name": "vowelsy-upper"
+    }
+   ]
+  },
+  {
+   "name": "<code>Æ</code> atoms (arithmetic monads)",
+   "entries": [
+    {
+     "symbol": "Æ!",
+     "description": "Convert from integer to factorial base.",
+     "syntax": "",
+     "name": "tofactorialbase"
+    },
+    {
+     "symbol": "Æ¡",
+     "description": "Convert from factorial base to integer.",
+     "syntax": "",
+     "name": "fromfactorialbase"
+    },
+    {
+     "symbol": "Æ?",
+     "description": "Convert from integer to primorial base.",
+     "syntax": "",
+     "name": "toprimorialbase"
+    },
+    {
+     "symbol": "Æ¿",
+     "description": "Convert from primorial base to integer.",
+     "syntax": "",
+     "name": "fromprimorialbase"
+    },
+    {
+     "symbol": "Æ½",
+     "description": "Compute the integer square root of <b>z</b>.",
+     "syntax": "",
+     "name": "isqrt"
+    },
+    {
+     "symbol": "ÆA",
+     "description": "Arccosine.",
+     "syntax": "",
+     "name": "acos"
+    },
+    {
+     "symbol": "ÆC",
+     "description": "Count the primes less or equal to <b>z</b>.",
+     "syntax": "",
+     "name": "primecount"
+    },
+    {
+     "symbol": "ÆD",
+     "description": "Compute the array of <b>z</b>'s divisors.",
+     "syntax": "",
+     "name": "divisors"
+    },
+    {
+     "symbol": "ÆE",
+     "description": "Compute the array of exponents of <b>z</b>'s prime factorization. Includes zero exponents.",
+     "syntax": "",
+     "name": "primeexponents"
+    },
+    {
+     "symbol": "ÆF",
+     "description": "Compute <b>z</b>'s prime factorization as <b>[prime, exponent]</b> pairs.",
+     "syntax": "",
+     "name": "factorpairs"
+    },
+    {
+     "symbol": "ÆN",
+     "description": "Generate the <b>z</b><sup>th</sup> prime.",
+     "syntax": "",
+     "name": "nthprime"
+    },
+    {
+     "symbol": "ÆP",
+     "description": "If <b>z</b> is a prime, then <b>1</b>, else <b>0</b> (has the shorter alias <code>Ẓ</code>).",
+     "syntax": "",
+     "name": "primecheck"
+    },
+    {
+     "symbol": "ÆR",
+     "description": "Range; generate all primes between <b>2</b> and <b>z</b>.",
+     "syntax": "",
+     "name": "primerange"
+    },
+    {
+     "symbol": "ÆS",
+     "description": "Sine.",
+     "syntax": "",
+     "name": "sin"
+    },
+    {
+     "symbol": "ÆT",
+     "description": "Tangent.",
+     "syntax": "",
+     "name": "tan"
+    },
+    {
+     "symbol": "Æc",
+     "description": "Carmichael function.",
+     "syntax": "",
+     "name": "carmichael"
+    },
+    {
+     "symbol": "Æd",
+     "description": "Divisor count.",
+     "syntax": "",
+     "name": "divisorcount"
+    },
+    {
+     "symbol": "Æe",
+     "description": "Exponential function.",
+     "syntax": "",
+     "name": "exp"
+    },
+    {
+     "symbol": "Æf",
+     "description": "Compute the array of primes whose product is <b>z</b>.",
+     "syntax": "",
+     "name": "primefactors"
+    },
+    {
+     "symbol": "Æi",
+     "description": "Separate a number <b>z</b> into <b>[real(z), imag(z)]</b>.",
+     "syntax": "",
+     "name": "complexparts"
+    },
+    {
+     "symbol": "Æị",
+     "description": "Combines the first two elements of a list into a complex number, **z[0] + 1j*z[1]**. Missing values are replaced with zeroes and extra values are truncated.",
+     "syntax": "",
+     "name": "tocomplex"
+    },
+    {
+     "symbol": "Æl",
+     "description": "Natural logarithm.",
+     "syntax": "",
+     "name": "ln"
+    },
+    {
+     "symbol": "Æm",
+     "description": "Arithmetic mean.",
+     "syntax": "",
+     "name": "mean"
+    },
+    {
+     "symbol": "Æn",
+     "description": "Next; generate the closest prime strictly greater than <b>z</b>.",
+     "syntax": "",
+     "name": "nextprime"
+    },
+    {
+     "symbol": "Æp",
+     "description": "Previous; generate the closest prime strictly less than <b>z</b>.",
+     "syntax": "",
+     "name": "prevprime"
+    },
+    {
+     "symbol": "Ær",
+     "description": "Find the roots of a polynomial, given a list of coefficients.",
+     "syntax": "",
+     "name": "polyroots"
+    },
+    {
+     "symbol": "Æs",
+     "description": "Divisor sum.",
+     "syntax": "",
+     "name": "divisorsum"
+    },
+    {
+     "symbol": "Æv",
+     "description": "Count distinct prime factors.",
+     "syntax": "",
+     "name": "distinctfactorcount"
+    },
+    {
+     "symbol": "ÆẠ",
+     "description": "Cosine.",
+     "syntax": "",
+     "name": "cos"
+    },
+    {
+     "symbol": "ÆĊ",
+     "description": "Returns the <b>z</b>th Catalan number",
+     "syntax": "",
+     "name": "catalan"
+    },
+    {
+     "symbol": "ÆḌ",
+     "description": "Proper divisors.",
+     "syntax": "",
+     "name": "properdivisors"
+    },
+    {
+     "symbol": "ÆẸ",
+     "description": "Inverse of <code>ÆE</code>.",
+     "syntax": "",
+     "name": "fromprimeexponents"
+    },
+    {
+     "symbol": "ÆṢ",
+     "description": "Arcsine.",
+     "syntax": "",
+     "name": "asin"
+    },
+    {
+     "symbol": "ÆṬ",
+     "description": "Arctangent.",
+     "syntax": "",
+     "name": "atan"
+    },
+    {
+     "symbol": "ÆḊ",
+     "description": "Determinant. For non-square <b>z</b>, computes <b>det(zz<sup>T</sup>)<sup>½</sup></b>; if <b>z</b> is a row vector, this is its norm.",
+     "syntax": "",
+     "name": "determinant"
+    },
+    {
+     "symbol": "ÆḞ",
+     "description": "Returns the <b>z</b>th item in the Fibonacci sequence.",
+     "syntax": "",
+     "name": "fibonacci"
+    },
+    {
+     "symbol": "ÆĿ",
+     "description": "Returns the <b>z</b>th Lucas number",
+     "syntax": "",
+     "name": "lucas"
+    },
+    {
+     "symbol": "ÆṪ",
+     "description": "Totient function.",
+     "syntax": "",
+     "name": "totient"
+    },
+    {
+     "symbol": "Æḍ",
+     "description": "Proper divisor count.",
+     "syntax": "",
+     "name": "properdivisorcount"
+    },
+    {
+     "symbol": "Æṃ",
+     "description": "Mode. Vectorizes.",
+     "syntax": "",
+     "name": "mode"
+    },
+    {
+     "symbol": "Æṛ",
+     "description": "Construct the polynomial with roots <b>z</b>. Returns list of coefficients.",
+     "syntax": "",
+     "name": "polyfromroots"
+    },
+    {
+     "symbol": "Æṣ",
+     "description": "Proper divisor sum.",
+     "syntax": "",
+     "name": "properdivisorsum"
+    },
+    {
+     "symbol": "Æṭ",
+     "description": "Trace.",
+     "syntax": "",
+     "name": "trace"
+    },
+    {
+     "symbol": "Æṁ",
+     "description": "Median. Vectorizes.",
+     "syntax": "",
+     "name": "median"
+    },
+    {
+     "symbol": "Æ°",
+     "description": "Convert <b>z</b> from radians to degrees.",
+     "syntax": "",
+     "name": "todegrees"
+    },
+    {
+     "symbol": "Æ²",
+     "description": "If <b>z</b> is a square, then <b>1</b>, else <b>0</b>.",
+     "syntax": "",
+     "name": "issquare"
+    }
+   ]
+  },
+  {
+   "name": "<code>æ</code> atoms (arithmetic dyads)",
+   "entries": [
+    {
+     "symbol": "æ.",
+     "description": "Dot product of two vectors (real/complex). Right pads the shorter argument with <code>1</code>.",
+     "syntax": "",
+     "name": "dot-pad1"
+    },
+    {
+     "symbol": "æ×",
+     "description": "Matrix multiplication.",
+     "syntax": "",
+     "name": "matmul"
+    },
+    {
+     "symbol": "æ%",
+     "description": "Symmetric modulo <b>2y</b>; map <b>x</b> in the interval <b>(&minus;y, y]</b>. Try [<code>100Ræ%4</code>](https://tio.run/##y0rNyan8/9/QwCDo8DJVk///AQ) to get the hang of it.",
+     "syntax": "",
+     "name": "symmod"
+    },
+    {
+     "symbol": "æ*",
+     "description": "Matrix power.",
+     "syntax": "",
+     "name": "matpower"
+    },
+    {
+     "symbol": "æA",
+     "description": "Arctangent with two arguments, i.e., <code>atan2()</code>.",
+     "syntax": "",
+     "name": "atan2"
+    },
+    {
+     "symbol": "æC",
+     "description": "Convolution power.",
+     "syntax": "",
+     "name": "convpower"
+    },
+    {
+     "symbol": "æR",
+     "description": "Inclusive prime range, from <b>x</b> to <b>y</b>.",
+     "syntax": "",
+     "name": "primerangeto"
+    },
+    {
+     "symbol": "æc",
+     "description": "Convolution of <b>x</b> and <b>y</b>.",
+     "syntax": "",
+     "name": "convolve"
+    },
+    {
+     "symbol": "æi",
+     "description": "Modular inverse of <b>x</b>, modulo <b>y</b>, or if none exists, <b>0</b>.",
+     "syntax": "",
+     "name": "modinverse"
+    },
+    {
+     "symbol": "æị",
+     "description": "Combines <b>x</b> and <b>y</b> into a complex number as **x + 1j*y**.",
+     "syntax": "",
+     "name": "complex"
+    },
+    {
+     "symbol": "æl",
+     "description": "Lowest common multiple (LCM).",
+     "syntax": "",
+     "name": "lcm"
+    },
+    {
+     "symbol": "ær",
+     "description": "Round <b>x</b> to the nearest multiple of <b>10<sup>&minus;y</sup></b>.",
+     "syntax": "",
+     "name": "roundto"
+    },
+    {
+     "symbol": "æp",
+     "description": "Precision; round <b>x</b> to <b>y</b> significant figures.",
+     "syntax": "",
+     "name": "sigfigs"
+    },
+    {
+     "symbol": "æċ",
+     "description": "Ceil <b>x</b> to the nearest power of <b>y</b>.",
+     "syntax": "",
+     "name": "ceilpower"
+    },
+    {
+     "symbol": "æḟ",
+     "description": "Floor <b>x</b> to the nearest power of <b>y</b>.",
+     "syntax": "",
+     "name": "floorpower"
+    },
+    {
+     "symbol": "æ«",
+     "description": "Bit shift; compute <b>x × 2<sup>y</sup></b>.",
+     "syntax": "",
+     "name": "shiftleft"
+    },
+    {
+     "symbol": "æ»",
+     "description": "Bit shift; compute <b>x × 2<sup>&minus;y</sup></b>. Returns an integer.",
+     "syntax": "",
+     "name": "shiftright"
+    }
+   ]
+  },
+  {
+   "name": "<code>Œ</code> atoms (other monads)",
+   "entries": [
+    {
+     "symbol": "Œ!",
+     "description": "All permutations of <b>z</b>. May contain duplicates.",
+     "syntax": "",
+     "name": "permutations"
+    },
+    {
+     "symbol": "Œ¿",
+     "description": "Index of permutation <b>z</b> in a lexicographically sorted list of all permutations of <b>z</b>'s items.",
+     "syntax": "",
+     "name": "permindex"
+    },
+    {
+     "symbol": "Œ?",
+     "description": "Shortest permutation of items <code>[1,2,...,N]</code> which would yield <b>z</b> via <code>Œ¿</code>.",
+     "syntax": "",
+     "name": "permunindex"
+    },
+    {
+     "symbol": "ŒB",
+     "description": "Bounce; yield <code>z[:-1] + z[::-1]</code>. Vectorizes at depth 1.",
+     "syntax": "",
+     "name": "bounce"
+    },
+    {
+     "symbol": "ŒḄ",
+     "description": "Bounce; yield <code>z[:-1] + z[::-1]</code>. Does not vectorize.",
+     "syntax": "",
+     "name": "bounce-flat"
+    },
+    {
+     "symbol": "ŒḂ",
+     "description": "Check if <b>z</b> is a palindrome. For integers, short for <code>DŒḂ$</code>.",
+     "syntax": "",
+     "name": "palindrome"
+    },
+    {
+     "symbol": "ŒD",
+     "description": "Diagonals of a matrix. Starts with the main diagonal.",
+     "syntax": "",
+     "name": "diagonals"
+    },
+    {
+     "symbol": "ŒĖ",
+     "description": "Multidimensional enumerate.",
+     "syntax": "",
+     "name": "enumerate-md"
+    },
+    {
+     "symbol": "ŒG",
+     "description": "GET request <b>z</b>. <code>http://</code> is prepended by default.",
+     "syntax": "",
+     "name": "get"
+    },
+    {
+     "symbol": "ŒĠ",
+     "description": "Group multidimensional indices by their corresponding values.",
+     "syntax": "",
+     "name": "group-md"
+    },
+    {
+     "symbol": "ŒH",
+     "description": "Split <b>z</b> into two halves with similar length.",
+     "syntax": "",
+     "name": "halves"
+    },
+    {
+     "symbol": "ŒJ",
+     "description": "Multidimensional indices of <b>z</b>.",
+     "syntax": "",
+     "name": "indices-md"
+    },
+    {
+     "symbol": "Œb",
+     "description": "Like <code>ŒṖ</code>, but returns <code>[[]]</code> for the empty list.",
+     "syntax": "",
+     "name": "partitions-empty"
+    },
+    {
+     "symbol": "Œc",
+     "description": "Unordered pairs (<code>œc2</code>).",
+     "syntax": "",
+     "name": "pairs"
+    },
+    {
+     "symbol": "Œċ",
+     "description": "Unordered pairs with replacement (<code>œċ2</code>).",
+     "syntax": "",
+     "name": "pairs-rep"
+    },
+    {
+     "symbol": "Œd",
+     "description": "Antidiagonals of a matrix. Starts with the main antidiagonal.",
+     "syntax": "",
+     "name": "antidiagonals"
+    },
+    {
+     "symbol": "Œḍ",
+     "description": "Reconstruct matrix from its antidiagonals.",
+     "syntax": "",
+     "name": "fromantidiagonals"
+    },
+    {
+     "symbol": "Œg",
+     "description": "Group runs of equal elements. Vectorizes at depth 1.",
+     "syntax": "",
+     "name": "runs"
+    },
+    {
+     "symbol": "Œɠ",
+     "description": "Group run lengths. Does not vectorize.",
+     "syntax": "",
+     "name": "runlengths"
+    },
+    {
+     "symbol": "Œl",
+     "description": "Lower case.",
+     "syntax": "",
+     "name": "lowercase"
+    },
+    {
+     "symbol": "ŒM",
+     "description": "Return all multidimensional indices of <b>z</b> that correspond to maximal elements.",
+     "syntax": "",
+     "name": "maxindices-md"
+    },
+    {
+     "symbol": "Œœ",
+     "description": "Odd-even. Same as <code>s2Z</code>. <code>[1, 2, 3, 4]</code> gives <code>[[1, 3], [2, 4]]</code>.",
+     "syntax": "",
+     "name": "oddeven"
+    },
+    {
+     "symbol": "Œr",
+     "description": "Run-length encode. <code>“aab”Œr</code> is <code>[[&#x27;a&#x27;, 2], [&#x27;b&#x27;, 1]]</code>.",
+     "syntax": "",
+     "name": "rle"
+    },
+    {
+     "symbol": "Œṙ",
+     "description": "Run-length decode. Right inverse of <code>Œr</code>.",
+     "syntax": "",
+     "name": "unrle"
+    },
+    {
+     "symbol": "Œs",
+     "description": "Swap case.",
+     "syntax": "",
+     "name": "swapcase"
+    },
+    {
+     "symbol": "Œt",
+     "description": "Title case.",
+     "syntax": "",
+     "name": "titlecase"
+    },
+    {
+     "symbol": "ŒỤ",
+     "description": "Grade the multidimensional array <b>z</b> up, i.e., sort its multidimensional indices by their corresponding values.",
+     "syntax": "",
+     "name": "grade-md"
+    },
+    {
+     "symbol": "Œu",
+     "description": "Upper case.",
+     "syntax": "",
+     "name": "uppercase"
+    },
+    {
+     "symbol": "ŒP",
+     "description": "Powerset of <b>z</b>. May contain duplicates.",
+     "syntax": "",
+     "name": "powerset"
+    },
+    {
+     "symbol": "Œp",
+     "description": "Cartesian product of <b>z</b>'s items.",
+     "syntax": "",
+     "name": "cartesianself"
+    },
+    {
+     "symbol": "ŒṖ",
+     "description": "Partition of <b>z</b> (<b>z</b> must be a list).",
+     "syntax": "",
+     "name": "partitions"
+    },
+    {
+     "symbol": "Œṗ",
+     "description": "Integer partitions of <b>z</b> (ways to sum positive integers to <b>z</b>)",
+     "syntax": "",
+     "name": "intpartitions"
+    },
+    {
+     "symbol": "ŒḌ",
+     "description": "Reconstruct matrix from its diagonals.",
+     "syntax": "",
+     "name": "fromdiagonals"
+    },
+    {
+     "symbol": "ŒḊ",
+     "description": "Depth.",
+     "syntax": "",
+     "name": "depth"
+    },
+    {
+     "symbol": "ŒQ",
+     "description": "Distinct sieve. (Replace each first occurrence of a value with <b>1</b>, and all later occurrences with <b>0</b>.)",
+     "syntax": "",
+     "name": "distinctsieve"
+    },
+    {
+     "symbol": "ŒR",
+     "description": "List from &minus;abs(<b>z</b>) to abs(<b>z</b>) inclusive (shorthand for <code>Ar@N$</code>).",
+     "syntax": "",
+     "name": "symrange"
+    },
+    {
+     "symbol": "ŒṘ",
+     "description": "Python's string representation.",
+     "syntax": "",
+     "name": "repr"
+    },
+    {
+     "symbol": "ŒT",
+     "description": "Format time: Let the last three bits of <b>z</b> be <code>abc</code>. If <code>a</code> is 1, include the time; if <code>b</code> is 1, include the minute; if <code>c</code> is 1, include the second.",
+     "syntax": "",
+     "name": "formattime"
+    },
+    {
+     "symbol": "ŒṪ",
+     "description": "Return all multidimensional indices of <b>z</b> that correspond to truthy elements, with depth 0.",
+     "syntax": "",
+     "name": "truthyindices-md"
+    },
+    {
+     "symbol": "ŒṬ",
+     "description": "Return a multidimensional rectangular boolean array with <b>1</b>s at the indices in <b>z</b>.",
+     "syntax": "",
+     "name": "untruth-md"
+    },
+    {
+     "symbol": "ŒV",
+     "description": "Evaluate Python code <b>z</b>.",
+     "syntax": "",
+     "name": "pythoneval"
+    }
+   ]
+  },
+  {
+   "name": "<code>œ</code> atoms (other dyads)",
+   "entries": [
+    {
+     "symbol": "œ!",
+     "description": "Permutations without replacement.",
+     "syntax": "",
+     "name": "permutations-norep"
+    },
+    {
+     "symbol": "œ&",
+     "description": "Multiset intersection.",
+     "syntax": "",
+     "name": "intersect"
+    },
+    {
+     "symbol": "œ-",
+     "description": "Multiset difference.",
+     "syntax": "",
+     "name": "multisetdiff"
+    },
+    {
+     "symbol": "œ^",
+     "description": "Multiset symmetric difference.",
+     "syntax": "",
+     "name": "symmetricdiff"
+    },
+    {
+     "symbol": "œ¿",
+     "description": "Index of permutation <b>x</b> in a list of all permutations of <b>x</b>'s items sorted by their index in <b>y</b>.",
+     "syntax": "",
+     "name": "permindex-by"
+    },
+    {
+     "symbol": "œ?",
+     "description": "Permutation at index <b>x</b> of the items in <b>y</b> (where <b>y</b> defines the sort order of those items).",
+     "syntax": "",
+     "name": "permat"
+    },
+    {
+     "symbol": "œc",
+     "description": "Combinations without replacement.",
+     "syntax": "",
+     "name": "combinations"
+    },
+    {
+     "symbol": "œẹ",
+     "description": "Return the multidimensional indices of all occurrences of <b>y</b> in <b>x</b>.",
+     "syntax": "",
+     "name": "occurrences-md"
+    },
+    {
+     "symbol": "œi",
+     "description": "Find the first multidimensional index of element <b>y</b> in <b>x</b>. Returns empty list if there are no occurrences.",
+     "syntax": "",
+     "name": "index-md"
+    },
+    {
+     "symbol": "œị",
+     "description": "Element of <b>y</b> at multi-dimensional index <b>x</b>. If <b>x</b> is empty, return <b>y</b>. Otherwise, <b>y</b> is replaced by its element at index <b>x[0]</b> (behaves like <code>ị</code>), <b>x</b> is replaced by <b>x[1:]</b>, and the procedure is repeated.",
+     "syntax": "",
+     "name": "at-md"
+    },
+    {
+     "symbol": "œl",
+     "description": "Trim all elements of <b>y</b> from the left side of <b>x</b>.",
+     "syntax": "",
+     "name": "trimleft"
+    },
+    {
+     "symbol": "œr",
+     "description": "Trim all elements of <b>y</b> from the right side of <b>x</b>.",
+     "syntax": "",
+     "name": "trimright"
+    },
+    {
+     "symbol": "œs",
+     "description": "Split <b>x</b> into <b>y</b> chunks of similar lengths.",
+     "syntax": "",
+     "name": "splitparts"
+    },
+    {
+     "symbol": "œ|",
+     "description": "Multiset union.",
+     "syntax": "",
+     "name": "union"
+    },
+    {
+     "symbol": "œS",
+     "description": "After sleeping for <b>y</b> seconds, return <b>x</b>.",
+     "syntax": "",
+     "name": "sleep"
+    },
+    {
+     "symbol": "œṣ",
+     "description": "Split <b>x</b> around sublists equal to <b>y</b>.",
+     "syntax": "",
+     "name": "splitsublist"
+    },
+    {
+     "symbol": "œċ",
+     "description": "Combinations with replacement.",
+     "syntax": "",
+     "name": "combinations-rep"
+    },
+    {
+     "symbol": "œṖ",
+     "description": "Partition <b>y</b> at the indices in <b>x</b>.",
+     "syntax": "",
+     "name": "partition-indices"
+    },
+    {
+     "symbol": "œṗ",
+     "description": "Partition <b>y</b> before truthy indices of <b>x</b>.",
+     "syntax": "",
+     "name": "partition-before"
+    },
+    {
+     "symbol": "œP",
+     "description": "Partition <b>y</b> at the indices in <b>x</b>, without keeping the borders.",
+     "syntax": "",
+     "name": "partition-indices-cut"
+    },
+    {
+     "symbol": "œp",
+     "description": "Partition <b>y</b> at truthy indices of <b>x</b>, without keeping the borders.",
+     "syntax": "",
+     "name": "partition-truthy-cut"
+    },
+    {
+     "symbol": "œṡ",
+     "description": "Split <b>x</b> at the first occurrence of <b>y</b>.",
+     "syntax": "",
+     "name": "splitfirst"
+    }
+   ]
+  }
+ ],
+ "quicks": [
+  {
+   "name": "Quicks",
+   "entries": [
+    {
+     "symbol": "©",
+     "description": "Copy link result to register (<code>®</code> atom to retrieve).",
+     "syntax": "<code>&lt;link&gt;©</code>",
+     "name": "copy"
+    },
+    {
+     "symbol": "ß",
+     "description": "This link, with the same arity.",
+     "syntax": "<code>ß</code>",
+     "name": "recurse"
+    },
+    {
+     "symbol": "¢",
+     "description": "Last link as a nilad.",
+     "syntax": "<code>¢</code>",
+     "name": "lastnilad"
+    },
+    {
+     "symbol": "Ç",
+     "description": "Last link as a monad.",
+     "syntax": "<code>Ç</code>",
+     "name": "lastmonad"
+    },
+    {
+     "symbol": "ç",
+     "description": "Last link as a dyad.",
+     "syntax": "<code>ç</code>",
+     "name": "lastdyad"
+    },
+    {
+     "symbol": "Ñ",
+     "description": "Next link as a monad.",
+     "syntax": "<code>Ñ</code>",
+     "name": "nextmonad"
+    },
+    {
+     "symbol": "ñ",
+     "description": "Next link as a dyad.",
+     "syntax": "<code>ñ</code>",
+     "name": "nextdyad"
+    },
+    {
+     "symbol": "£",
+     "description": "Link at index n as a nilad.",
+     "syntax": "<code>&lt;index&gt;£</code>",
+     "name": "linknilad"
+    },
+    {
+     "symbol": "Ŀ",
+     "description": "Link at index n as a monad.",
+     "syntax": "<code>&lt;index&gt;Ŀ</code>",
+     "name": "linkmonad"
+    },
+    {
+     "symbol": "ŀ",
+     "description": "Link at index n as a dyad.",
+     "syntax": "<code>&lt;index&gt;ŀ</code>",
+     "name": "linkdyad"
+    },
+    {
+     "symbol": "¦",
+     "description": "Apply link to items at specific indices.",
+     "syntax": "<code>&lt;link&gt;&lt;indices&gt;¦</code>",
+     "name": "atindices"
+    },
+    {
+     "symbol": "¡",
+     "description": "Repeat n times.",
+     "syntax": "<code>&lt;link&gt;&lt;repetitions&gt;¡</code>",
+     "name": "repeatn"
+    },
+    {
+     "symbol": "¿",
+     "description": "While loop.",
+     "syntax": "<code>&lt;body&gt;&lt;condition&gt;¿</code>",
+     "name": "while"
+    },
+    {
+     "symbol": "/",
+     "description": "Reduce or n-wise reduce.",
+     "syntax": "<code>&lt;dyad&gt;/</code> or <code>&lt;dyad&gt;&lt;nilad&gt;/</code>",
+     "name": "reduce"
+    },
+    {
+     "symbol": "ƒ",
+     "description": "Reduce or n-wise reduce using the right argument as the starting value.",
+     "syntax": "<code>&lt;dyad&gt;ƒ</code> or <code>&lt;dyad&gt;&lt;nilad&gt;ƒ</code>",
+     "name": "reduce-init"
+    },
+    {
+     "symbol": "\\",
+     "description": "Cumulative reduce or n-wise overlapping reduce.",
+     "syntax": "<code>&lt;dyad&gt;\\</code> or <code>&lt;dyad&gt;&lt;nilad&gt;\\</code>",
+     "name": "cumreduce"
+    },
+    {
+     "symbol": "¤",
+     "description": "Nilad followed by links as a nilad.",
+     "syntax": "",
+     "name": "niladchain"
+    },
+    {
+     "symbol": "$",
+     "description": "Last two links (if not part of an LCC) as a monad",
+     "syntax": "",
+     "name": "monad2"
+    },
+    {
+     "symbol": "Ɗ",
+     "description": "Last three links (if not part of an LCC) as a monad",
+     "syntax": "",
+     "name": "monad3"
+    },
+    {
+     "symbol": "Ʋ",
+     "description": "Last four links (if not part of an LCC) as a monad",
+     "syntax": "",
+     "name": "monad4"
+    },
+    {
+     "symbol": "¥",
+     "description": "Last two links (if not part of an LCC) as a dyad",
+     "syntax": "",
+     "name": "dyad2"
+    },
+    {
+     "symbol": "ɗ",
+     "description": "Last three links (if not part of an LCC) as a dyad",
+     "syntax": "",
+     "name": "dyad3"
+    },
+    {
+     "symbol": "ʋ",
+     "description": "Last four links (if not part of an LCC) as a dyad",
+     "syntax": "",
+     "name": "dyad4"
+    },
+    {
+     "symbol": "#",
+     "description": "[<code>nfind</code>](https://github.com/DennisMitchell/jelly/blob/dd231009e232e231b851bc360912d91e100b4515/jelly.py#L349): Count up, collecting first n matches.",
+     "syntax": "<code>&lt;condition&gt;&lt;amount&gt;#</code>",
+     "name": "nfind"
+    },
+    {
+     "symbol": "?",
+     "description": "Ternary if.",
+     "syntax": "<code>&lt;if-clause&gt;&lt;else-clause&gt;&lt;condition&gt;?</code>",
+     "name": "ternary"
+    },
+    {
+     "symbol": "Ƒ",
+     "description": "Check if the left argument is equal to the result.",
+     "syntax": "<code>&lt;link&gt;Ƒ</code>",
+     "name": "invariant"
+    },
+    {
+     "symbol": "⁺",
+     "description": "Duplicates the previous link.",
+     "syntax": "",
+     "name": "duplicate"
+    },
+    {
+     "symbol": "@",
+     "description": "Swaps operands.",
+     "syntax": "<code>&lt;dyad&gt;@</code>",
+     "name": "swap"
+    },
+    {
+     "symbol": "`",
+     "description": "Make a monad from a dyad by repeating the argument.",
+     "syntax": "<code>&lt;dyad&gt;`</code>",
+     "name": "selfdyad"
+    },
+    {
+     "symbol": "\"",
+     "description": "Vectorize/zipwith.",
+     "syntax": "<code>&lt;dyad&gt;&quot;</code>",
+     "name": "vectorize"
+    },
+    {
+     "symbol": "'",
+     "description": "For monads, flat. For dyad, spawn.",
+     "syntax": "<code>&lt;monad/dyad&gt;&#x27;</code>",
+     "name": "flat"
+    },
+    {
+     "symbol": "þ",
+     "description": "Outer product/table.",
+     "syntax": "<code>&lt;dyad&gt;þ</code>",
+     "name": "table"
+    },
+    {
+     "symbol": "{",
+     "description": "Turn a monad into a dyad. Uses the left argument.",
+     "syntax": "<code>&lt;monad&gt;{</code>",
+     "name": "useleft"
+    },
+    {
+     "symbol": "}",
+     "description": "Turn a monad into a dyad. Uses the right argument.",
+     "syntax": "<code>&lt;monad&gt;}</code>",
+     "name": "useright"
+    },
+    {
+     "symbol": "€",
+     "description": "Each. Map a link over its left argument.",
+     "syntax": "<code>&lt;monad/dyad&gt;€</code>",
+     "name": "each"
+    },
+    {
+     "symbol": "Þ",
+     "description": "Sort by some key function.",
+     "syntax": "<code>&lt;monad&gt;Þ</code>",
+     "name": "sortby"
+    },
+    {
+     "symbol": "Ɲ",
+     "description": "Apply a dyadic link or a monadic chain for all pairs of neighboring elements.",
+     "syntax": "<code>&lt;any&gt;Ɲ</code>",
+     "name": "neighbors"
+    },
+    {
+     "symbol": "Ƥ",
+     "description": "Map a link over prefixes, and if given a <code>&lt;nilad&gt;</code>, overlapping infixes if positive, or the overlapping outfixes of <code>abs(&lt;nilad&gt;)</code> if negative.",
+     "syntax": "<code>&lt;monad&gt;Ƥ</code> or <code>&lt;monad&gt;&lt;nilad&gt;Ƥ</code>",
+     "name": "prefixes"
+    },
+    {
+     "symbol": "ƙ",
+     "description": "Key. Map a link over the groups formed by identical items.",
+     "syntax": "<code>&lt;monad&gt;ƙ</code>",
+     "name": "key"
+    },
+    {
+     "symbol": "ɼ",
+     "description": "Register. Apply link to <code>®</code> then copy to the register and return the result.",
+     "syntax": "<code>&lt;link&gt;ɼ</code>",
+     "name": "registered"
+    },
+    {
+     "symbol": "ƭ",
+     "description": "Tie. Cycle through a number of (default 2) links each time called.",
+     "syntax": "<code>&lt;links...&gt;&lt;nilad&gt;ƭ</code> or <code>&lt;link&gt;&lt;link&gt;ƭ</code>",
+     "name": "tie"
+    },
+    {
+     "symbol": "Ɱ",
+     "description": "Each (alias for <code>Ð€</code>). Map a link over its right argument.",
+     "syntax": "<code>&lt;dyad&gt;Ɱ</code>",
+     "name": "eachright"
+    },
+    {
+     "symbol": "Ð¡",
+     "description": "Like <code>¡</code>. Collects all intermediate results.",
+     "syntax": "",
+     "name": "repeatcollect"
+    },
+    {
+     "symbol": "Ð¿",
+     "description": "Like <code>¿</code>. Collects all intermediate results.",
+     "syntax": "",
+     "name": "whilecollect"
+    },
+    {
+     "symbol": "ÐƤ",
+     "description": "Map a link over suffixes, and if given a <code>&lt;nilad&gt;</code>, non-overlapping infixes if positive, or the non-overlapping outfixes of <code>abs(&lt;nilad&gt;)</code> if negative.",
+     "syntax": "<code>&lt;monad&gt;ÐƤ</code> or <code>&lt;monad&gt;&lt;nilad&gt;ÐƤ</code>",
+     "name": "suffixes"
+    },
+    {
+     "symbol": "Ƈ",
+     "description": "Filter (alias for <code>Ðf</code>). Keep all items that satisfy a condition.",
+     "syntax": "<code>&lt;condition&gt;Ðf</code>",
+     "name": "filter"
+    },
+    {
+     "symbol": "Ðḟ",
+     "description": "Filter. Discard all items that satisfy a condition.",
+     "syntax": "<code>&lt;condition&gt;Ðḟ</code>",
+     "name": "filterout"
+    },
+    {
+     "symbol": "ÐL",
+     "description": "Loop. Repeat until the results are no longer unique.",
+     "syntax": "<code>&lt;link&gt;ÐL</code>",
+     "name": "loop"
+    },
+    {
+     "symbol": "Ƭ",
+     "description": "Like <code>ÐL</code> (alias for <code>ÐĿ</code>). Collects all intermediate results.",
+     "syntax": "",
+     "name": "loopcollect"
+    },
+    {
+     "symbol": "ÐḶ",
+     "description": "Like <code>ÐL</code>. Collects all results in the loop.",
+     "syntax": "",
+     "name": "loopall"
+    },
+    {
+     "symbol": "ÐṂ",
+     "description": "Keep elements with minimal link value; <code>[e for e in z if link(e) == min(map(link, z))]</code>.",
+     "syntax": "<code>&lt;link&gt;ÐṂ</code>",
+     "name": "minby"
+    },
+    {
+     "symbol": "ÐṀ",
+     "description": "Keep elements with maximal link value; <code>[e for e in z if link(e) == max(map(link, z))]</code>.",
+     "syntax": "<code>&lt;link&gt;ÐṀ</code>",
+     "name": "maxby"
+    },
+    {
+     "symbol": "Ðe",
+     "description": "Apply link to even indices.",
+     "syntax": "<code>&lt;link&gt;Ðe</code>",
+     "name": "evenindices"
+    },
+    {
+     "symbol": "Ðo",
+     "description": "Apply link to odd indices.",
+     "syntax": "<code>&lt;link&gt;Ðo</code>",
+     "name": "oddindices"
+    }
+   ]
+  }
+ ]
+}

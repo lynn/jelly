@@ -15,7 +15,13 @@ str_upper = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 inf = float('inf')
 nan = float('nan')
-sys.setrecursionlimit(1 << 30)
+
+# Under Emscripten an effectively unbounded limit lets runaway recursion
+# exhaust the heap, which kills the whole runtime instead of raising. Cap it
+# well above anything a real program needs but low enough to stay catchable.
+wasm = sys.platform == 'emscripten'
+
+sys.setrecursionlimit(1 << 17 if wasm else 1 << 30)
 
 def arities(links):
 	return [link.arity for link in links]
@@ -300,6 +306,8 @@ def simplest_number(number):
 	return int(number)
 
 def get_request(url):
+	if wasm:
+		raise NotImplementedError('web requests are unavailable in the browser')
 	url = ''.join(map(str, url))
 	url = (re.match(r"[A-Za-z][A-Za-z0-9+.-]*://", url) == None and "http://" or "") + url
 	response = urllib_request.request.urlopen(url).read()
@@ -1318,7 +1326,7 @@ def windowed_sublists(array):
 	return [sublist for width in range(1, len(array) + 1) for sublist in split_rolling(array, width)]
 
 def output(argument, end = '', transform = stringify):
-	if locale.getdefaultlocale()[1][0:3] == 'UTF':
+	if wasm or locale.getdefaultlocale()[1][0:3] == 'UTF':
 		print(transform(argument), end = end)
 	else:
 		print(unicode_to_jelly(transform(argument)), end = unicode_to_jelly(end))

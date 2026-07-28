@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jelly</title>
+<style>
+:root {
+	--fg: #111;
+	--bg: #fff;
+	--panel: #f4f4f4;
+	--raised: #e6e6e6;
+	--active: #cfcfcf;
+	--muted: #666;
+}
+/* Follow the system unless the toggle has pinned a theme. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) { color-scheme: dark; }
+}
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--fg: #e4e4e4;
+		--bg: #16181b;
+		--panel: #212429;
+		--raised: #2c3037;
+		--active: #3d434c;
+		--muted: #969ba3;
+	}
+}
+:root[data-theme="dark"] {
+	--fg: #e4e4e4;
+	--bg: #16181b;
+	--panel: #212429;
+	--raised: #2c3037;
+	--active: #3d434c;
+	--muted: #969ba3;
+}
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	display: flex;
+	height: 100vh;
+	font: 14px/1.4 system-ui, sans-serif;
+	color: var(--fg);
+	background: var(--bg);
+}
+#sidebar {
+	width: 26em;
+	flex: none;
+	overflow-y: auto;
+	padding: .5em;
+	background: var(--panel);
+}
+#main {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: .5em;
+	padding: .5em;
+	min-width: 0;
+}
+input, textarea, button, select {
+	font: inherit;
+	border: none;
+	border-radius: 0;
+	background: var(--panel);
+	color: inherit;
+	padding: .4em;
+	width: 100%;
+}
+button, select { width: auto; cursor: pointer; }
+textarea, #output, code, .sym {
+	font-family: "DejaVu Sans Mono", "Noto Sans Mono", ui-monospace, monospace;
+}
+#code { height: 8em; resize: vertical; }
+#args, #stdin { height: 5em; resize: vertical; }
+#output {
+	flex: 1;
+	margin: 0;
+	padding: .4em;
+	background: var(--panel);
+	white-space: pre-wrap;
+	word-break: break-word;
+	overflow: auto;
+}
+#bar { display: flex; gap: .5em; align-items: center; }
+#editor { position: relative; }
+#complete {
+	position: absolute;
+	z-index: 1;
+	left: 0;
+	right: 0;
+	max-height: 14em;
+	overflow-y: auto;
+	background: var(--raised);
+}
+#complete div { padding: .1em .4em; cursor: pointer; }
+#complete .on { background: var(--active); }
+#complete .id { font-family: inherit; }
+.name { color: var(--muted); }
+#count, #status { color: var(--muted); }
+h2 {
+	font-size: 1em;
+	font-weight: bold;
+	margin: 1em 0 .3em;
+	cursor: pointer;
+}
+table { border-collapse: collapse; width: 100%; }
+tr { cursor: pointer; }
+td { padding: .15em .4em .15em 0; vertical-align: top; overflow-wrap: anywhere; }
+td.sym {
+	width: 3em;
+	white-space: nowrap;
+	font-size: 1.1em;
+}
+tr:hover { background: var(--raised); }
+.syn { color: var(--muted); }
+code { background: var(--raised); padding: 0 .15em; }
+label { color: var(--muted); }
+#top { display: flex; gap: .75em; justify-content: flex-end; align-items: center; }
+#top button {
+	background: none;
+	color: var(--muted);
+	padding: 0;
+	text-decoration: underline;
+}
+#top button:hover { color: var(--fg); }
+#about {
+	max-width: 30em;
+	padding: 1em;
+	border: none;
+	color: var(--fg);
+	background: var(--bg);
+}
+#about::backdrop { background: #0008; }
+#about a { color: inherit; }
+#about h1 { font-size: 1.2em; margin: 0 0 .5em; }
+#about p { margin: 0 0 .8em; }
+#about form { display: flex; justify-content: flex-end; }
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+	<input id="search" placeholder="Search" autocomplete="off">
+	<div id="docs"></div>
+</div>
+
+<div id="main">
+	<div id="top">
+		<button id="theme" type="button">Dark mode</button>
+		<button id="about-link" type="button">About</button>
+	</div>
+	<div id="editor">
+		<textarea id="code" spellcheck="false" autofocus></textarea>
+		<div id="complete" hidden></div>
+	</div>
+	<div id="bar">
+		<button id="run" disabled>Run</button>
+		<span id="count"></span>
+		<span id="status"></span>
+	</div>
+	<label for="args">Arguments, one per line</label>
+	<textarea id="args" spellcheck="false"></textarea>
+	<label for="stdin">Standard input</label>
+	<textarea id="stdin" spellcheck="false"></textarea>
+	<pre id="output"></pre>
+</div>
+
+<dialog id="about">
+	<h1>Jelly</h1>
+	<p>Jelly is a programming language designed for code golf: writing programs
+	in as few characters as possible. Each symbol is a whole operation, so useful
+	programs often fit in a handful of characters.</p>
+	<p>Type a program on the right and press Run. The list on the left is every
+	symbol the language has; click one to insert it, or type <code>\</code>
+	followed by a name to search from the editor.</p>
+	<p>Everything runs inside your browser. Nothing is sent to a server.</p>
+	<p><a href="https://github.com/lynn/jelly">github.com/lynn/jelly</a></p>
+	<form method="dialog"><button>Close</button></form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const code = $('code'), search = $('search'), docs = $('docs'), output = $('output');
+const complete = $('complete');
+
+let sections = [], entries = [];
+const collapsed = new Set();
+
+fetch('docs.json').then(r => r.json()).then(data => {
+	sections = [...data.syntax, ...data.atoms, ...data.quicks];
+	entries = sections.flatMap(section => section.entries);
+	for (const section of sections) collapsed.add(section.name);
+	render('');
+});
+
+function render(query) {
+	query = query.toLowerCase();
+	docs.textContent = '';
+	for (const section of sections) {
+		const found = section.entries.filter(e =>
+			!query ||
+			e.symbol.toLowerCase().includes(query) ||
+			e.name.includes(query) ||
+			strip(e.description).toLowerCase().includes(query));
+		if (!found.length) continue;
+		const shut = collapsed.has(section.name) && !query;
+		const heading = document.createElement('h2');
+		heading.innerHTML = (shut ? '▸ ' : '▾ ') + section.name;
+		heading.onclick = () => {
+			collapsed.has(section.name) ? collapsed.delete(section.name) : collapsed.add(section.name);
+			render(search.value);
+		};
+		docs.append(heading);
+		if (shut) continue;
+		const table = document.createElement('table');
+		for (const entry of found) {
+			const row = table.insertRow();
+			row.title = 'Insert';
+			row.onclick = () => insert(entry.symbol);
+			const symbol = row.insertCell();
+			symbol.className = 'sym';
+			symbol.textContent = glyph(entry.symbol);
+			const description = row.insertCell();
+			description.innerHTML = '<span class="name">\\' + entry.name + '</span> ' + entry.description +
+				(entry.syntax ? ' <span class="syn">' + entry.syntax + '</span>' : '');
+		}
+		docs.append(table);
+	}
+}
+
+function glyph(symbol) {
+	return symbol === ' ' ? '␣' : symbol;
+}
+
+function strip(html) {
+	const div = document.createElement('div');
+	div.innerHTML = html;
+	return div.textContent;
+}
+
+let matches = [], selected = 0;
+
+function prefix() {
+	if (code.selectionStart !== code.selectionEnd) return null;
+	const match = /\\([A-Za-z0-9-]*)$/.exec(code.value.slice(0, code.selectionStart));
+	return match && match[1].toLowerCase();
+}
+
+function suggest() {
+	const query = prefix();
+	matches = query === null ? [] : entries
+		.filter(e => e.name.includes(query))
+		.sort((a, b) => b.name.startsWith(query) - a.name.startsWith(query) || a.name.length - b.name.length)
+		.slice(0, 50);
+	selected = 0;
+	draw();
+}
+
+function draw() {
+	complete.textContent = '';
+	complete.hidden = !matches.length;
+	matches.forEach((entry, index) => {
+		const item = document.createElement('div');
+		if (index === selected) item.className = 'on';
+		item.innerHTML = '<span class="sym">' + glyph(entry.symbol) + '</span> <span class="id">\\' +
+			entry.name + '</span> <span class="syn">' + strip(entry.description) + '</span>';
+		item.onmousedown = event => { event.preventDefault(); accept(index); };
+		complete.append(item);
+	});
+	if (matches.length) complete.children[selected].scrollIntoView({block: 'nearest'});
+}
+
+function accept(index) {
+	const entry = matches[index];
+	if (!entry) return;
+	const query = prefix();
+	const start = code.selectionStart - query.length - 1;
+	code.setRangeText(entry.symbol, start, code.selectionStart, 'end');
+	close();
+	code.focus();
+	count();
+}
+
+function close() {
+	matches = [];
+	complete.hidden = true;
+	complete.textContent = '';
+}
+
+function insert(text) {
+	const start = code.selectionStart, end = code.selectionEnd;
+	code.setRangeText(text, start, end, 'end');
+	code.focus();
+	count();
+}
+
+function count() {
+	const bytes = [...code.value].length;
+	$('count').textContent = bytes + (bytes === 1 ? ' byte' : ' bytes');
+}
+
+const TIMEOUT = 10;
+let worker, pending = null, serial = 0, ready = false;
+
+function spawn() {
+	worker = new Worker('worker.js', {type: 'module'});
+	worker.onmessage = event => {
+		const message = event.data;
+		if (message.type === 'status') {
+			$('status').textContent = message.text;
+		} else if (message.type === 'ready') {
+			ready = true;
+			$('status').textContent = '';
+			$('run').disabled = false;
+		} else if (message.type === 'failed') {
+			$('status').textContent = message.text;
+		} else if (message.type === 'result' && pending && pending.id === message.id) {
+			clearTimeout(pending.timer);
+			const settle = pending.settle;
+			pending = null;
+			settle(message);
+		}
+	};
+}
+
+// Nothing can interrupt a running wasm module from the outside, so a runaway
+// program is killed by discarding the worker it lives in and booting another.
+function run() {
+	if (!ready || pending) return;
+	output.textContent = '…';
+	const id = ++serial;
+	new Promise(settle => {
+		const timer = setTimeout(() => {
+			worker.terminate();
+			pending = null;
+			ready = false;
+			$('run').disabled = true;
+			spawn();
+			settle({stdout: '', stderr: 'Timed out after ' + TIMEOUT + ' seconds.'});
+		}, TIMEOUT * 1000);
+		pending = {id, settle, timer};
+		worker.postMessage({
+			id,
+			code: code.value,
+			args: $('args').value.split('\n').filter(line => line !== ''),
+			stdin: $('stdin').value
+		});
+	}).then(result => {
+		output.textContent = result.stdout + (result.stderr ? '\n' + result.stderr : '');
+	});
+}
+
+spawn();
+
+const root = document.documentElement;
+const system = matchMedia('(prefers-color-scheme: dark)');
+
+function dark() {
+	return root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+}
+
+function theme(mode) {
+	if (mode) root.dataset.theme = mode; else delete root.dataset.theme;
+	$('theme').textContent = dark() ? 'Light mode' : 'Dark mode';
+}
+
+theme(localStorage.getItem('theme'));
+system.onchange = () => { if (!root.dataset.theme) theme(null); };
+
+$('theme').onclick = () => {
+	const mode = dark() ? 'light' : 'dark';
+	localStorage.setItem('theme', mode);
+	theme(mode);
+};
+
+$('about-link').onclick = () => $('about').showModal();
+
+search.oninput = () => render(search.value);
+code.oninput = () => { count(); suggest(); };
+code.onclick = suggest;
+code.onblur = close;
+$('run').onclick = run;
+
+code.onkeydown = event => {
+	if (!matches.length) return;
+	if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+		event.preventDefault();
+		selected = (selected + (event.key === 'ArrowDown' ? 1 : matches.length - 1)) % matches.length;
+		draw();
+	} else if (event.key === 'Tab' || event.key === 'Enter' && !event.ctrlKey && !event.metaKey) {
+		event.preventDefault();
+		accept(selected);
+	} else if (event.key === 'Escape') {
+		event.preventDefault();
+		close();
+	} else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+		close();
+	}
+};
+
+document.onkeydown = event => {
+	if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+		event.preventDefault();
+		run();
+	}
+};
+count();
+</script>
+
+</body>
+</html>
