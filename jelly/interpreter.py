@@ -191,7 +191,7 @@ def dyadic_chain(chain, args):
 			ret = monadic_link(chain[0], ret)
 			chain = chain[1:]
 		else:
-			1/0; output(ret)
+			output(ret)
 			ret = niladic_link(chain[0])
 			chain = chain[1:]
 	return ret
@@ -635,7 +635,7 @@ def monadic_chain(chain, arg):
 				ret = monadic_link(chain[0], ret)
 				chain = chain[1:]
 		else:
-			1/0; output(ret)
+			output(ret)
 			ret = niladic_link(chain[0])
 			chain = chain[1:]
 	atoms['⁸'].call = larg_save
@@ -1252,22 +1252,25 @@ def untruth_md(indices, shape = None, upper_level = []):
 	else:
 		return [1 if (upper_level + [i + 1] in indices) else 0 for i in range(shape[-1])]
 
+def not_none(argument):
+	return argument is not None
+
 def variadic_chain(chain, args):
 	args = [a for a in args if a is not None]
-	# larg_save = atoms['⁸'].call
-	# rarg_save = atoms['⁹'].call
+	larg_save = atoms['⁸'].call
+	rarg_save = atoms['⁹'].call
 	l = len(args)
 	if l == 0:
 		return niladic_chain(chain)
 	if l == 1:
-		# atoms['⁸'].call = lambda literal = args[0]: literal
+		atoms['⁸'].call = lambda literal = args[0]: literal
 		ret = monadic_chain(chain, args[0])
 	if l == 2:
-		# atoms['⁸'].call = lambda literal = args[0]: literal
-		# atoms['⁹'].call = lambda literal = args[1]: literal
+		atoms['⁸'].call = lambda literal = args[0]: literal
+		atoms['⁹'].call = lambda literal = args[1]: literal
 		ret = dyadic_chain(chain, args)
-	# atoms['⁸'].call = larg_save
-	# atoms['⁹'].call = rarg_save
+	atoms['⁸'].call = larg_save
+	atoms['⁹'].call = rarg_save
 	return ret
 
 def variadic_link(link, args, flat = False, lflat = False, rflat = False):
@@ -1323,7 +1326,7 @@ def output(argument, end = '', transform = stringify):
 	return argument
 
 def zip_ragged(array):
-	return jellify(map(lambda t: filter(None.__ne__, t), itertools.zip_longest(*map(iterable, array))))
+	return jellify(map(lambda t: filter(not_none, t), itertools.zip_longest(*map(iterable, array))))
 
 atoms = {
 	'³': attrdict(
