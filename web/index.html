@@ -372,8 +372,21 @@ $('post').onclick = () => copy($('post'), post());
 
 for (const button of [$('link'), $('post')]) button.dataset.label = button.textContent;
 
-const TIMEOUT = 10;
-let worker, pending = null, serial = 0, ready = false;
+const TIMEOUT = 30;
+const CLOCKS = [...'🕐🕑🕒🕓🕔🕕🕖🕗🕘🕙🕚🕛'];
+let worker, pending = null, serial = 0, ready = false, ticker = null;
+
+// The clock hand advances once a second, so the face doubles as a rough
+// readout of how long the program has been going.
+function tick(on) {
+	clearInterval(ticker);
+	if (!on) return;
+	let hour = 0;
+	output.textContent = CLOCKS[hour];
+	ticker = setInterval(() => {
+		output.textContent = CLOCKS[++hour % CLOCKS.length];
+	}, 1000);
+}
 
 function spawn() {
 	worker = new Worker('worker.js', {type: 'module'});
@@ -398,19 +411,25 @@ function spawn() {
 
 // Nothing can interrupt a running wasm module from the outside, so a runaway
 // program is killed by discarding the worker it lives in and booting another.
+function kill(stderr) {
+	const settle = pending.settle;
+	clearTimeout(pending.timer);
+	worker.terminate();
+	pending = null;
+	ready = false;
+	$('run').disabled = true;
+	spawn();
+	settle({stdout: '', stderr});
+}
+
 function run() {
-	if (!ready || pending) return;
-	output.textContent = '…';
+	if (pending) return kill('Interrupted.');
+	if (!ready) return;
+	tick(true);
 	const id = ++serial;
 	new Promise(settle => {
-		const timer = setTimeout(() => {
-			worker.terminate();
-			pending = null;
-			ready = false;
-			$('run').disabled = true;
-			spawn();
-			settle({stdout: '', stderr: 'Timed out after ' + TIMEOUT + ' seconds.'});
-		}, TIMEOUT * 1000);
+		const timer = setTimeout(
+			() => kill('Timed out after ' + TIMEOUT + ' seconds.'), TIMEOUT * 1000);
 		pending = {id, settle, timer};
 		worker.postMessage({
 			id,
@@ -419,7 +438,8 @@ function run() {
 			stdin: $('stdin').value
 		});
 	}).then(result => {
-		output.textContent = result.stdout + (result.stderr ? '\n' + result.stderr : '');
+		tick(false);
+		output.textContent = [result.stdout, result.stderr].filter(text => text).join('\n');
 	});
 }
 
