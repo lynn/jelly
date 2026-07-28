@@ -152,19 +152,22 @@ label { color: var(--muted); }
 		<button id="theme" type="button">Dark mode</button>
 		<button id="about-link" type="button">About</button>
 	</div>
+	<label for="code">Jelly code</label>
 	<div id="editor">
 		<textarea id="code" spellcheck="false" autofocus></textarea>
 		<div id="complete" hidden></div>
-	</div>
-	<div id="bar">
-		<button id="run" disabled>Run</button>
-		<span id="count"></span>
-		<span id="status"></span>
 	</div>
 	<label for="args">Arguments, one per line</label>
 	<textarea id="args" spellcheck="false"></textarea>
 	<label for="stdin">Standard input</label>
 	<textarea id="stdin" spellcheck="false"></textarea>
+	<div id="bar">
+		<button id="run" disabled>Run</button>
+		<button id="link" type="button">Copy link</button>
+		<button id="post" type="button">Copy post</button>
+		<span id="count"></span>
+		<span id="status"></span>
+	</div>
 	<pre id="output"></pre>
 </div>
 
@@ -301,6 +304,73 @@ function count() {
 	const bytes = [...code.value].length;
 	$('count').textContent = bytes + (bytes === 1 ? ' byte' : ' bytes');
 }
+
+// A permalink carries the whole scratchpad — program, arguments and standard
+// input — as base64url'd JSON in the fragment, so nothing touches a server.
+function encode(text) {
+	const bytes = new TextEncoder().encode(text);
+	let binary = '';
+	for (const byte of bytes) binary += String.fromCharCode(byte);
+	return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decode(text) {
+	const binary = atob(text.replace(/-/g, '+').replace(/_/g, '/'));
+	const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+	return new TextDecoder().decode(bytes);
+}
+
+function permalink() {
+	const state = {c: code.value};
+	if ($('args').value) state.a = $('args').value;
+	if ($('stdin').value) state.i = $('stdin').value;
+	const url = new URL(location.href);
+	url.hash = encode(JSON.stringify(state));
+	return url.href;
+}
+
+function restore() {
+	const data = location.hash.slice(1);
+	if (!data) return;
+	let state;
+	try {
+		state = JSON.parse(decode(data));
+	} catch (error) {
+		return;
+	}
+	code.value = state.c || '';
+	$('args').value = state.a || '';
+	$('stdin').value = state.i || '';
+}
+
+function post() {
+	const bytes = [...code.value].length;
+	return '# [Jelly](https://github.com/lynn/jelly), ' + bytes +
+		(bytes === 1 ? ' byte' : ' bytes') + '\n\n' +
+		'```\n' + code.value + '\n```\n\n' +
+		'[Try it online!](' + permalink() + ')\n';
+}
+
+function copy(button, text) {
+	const label = button.dataset.label;
+	navigator.clipboard.writeText(text).then(
+		() => { button.textContent = 'Copied!'; },
+		() => { button.textContent = 'Copy failed'; });
+	clearTimeout(button.timer);
+	button.timer = setTimeout(() => { button.textContent = label; }, 1500);
+}
+
+restore();
+
+$('link').onclick = () => {
+	const url = permalink();
+	history.replaceState(null, '', url);
+	copy($('link'), url);
+};
+
+$('post').onclick = () => copy($('post'), post());
+
+for (const button of [$('link'), $('post')]) button.dataset.label = button.textContent;
 
 const TIMEOUT = 10;
 let worker, pending = null, serial = 0, ready = false;
