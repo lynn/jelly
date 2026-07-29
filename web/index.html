@@ -40,7 +40,7 @@
 body {
 	margin: 0;
 	display: flex;
-	height: 100vh;
+	height: 100dvh;
 	font: 14px/1.4 system-ui, sans-serif;
 	color: var(--fg);
 	background: var(--bg);
@@ -138,6 +138,30 @@ label { color: var(--muted); }
 #about h1 { font-size: 1.2em; margin: 0 0 .5em; }
 #about p { margin: 0 0 .8em; }
 #about form { display: flex; justify-content: flex-end; }
+#symbols { display: none; margin-right: auto; }
+/* On a phone the sidebar drops down over the page from a button in the top
+   bar, and closes again as soon as a symbol is picked. */
+@media (max-width: 40em) {
+	body { flex-direction: column; }
+	#symbols { display: block; }
+	#sidebar {
+		position: fixed;
+		z-index: 2;
+		top: 0;
+		left: 0;
+		right: 0;
+		width: auto;
+		max-height: 85dvh;
+		box-shadow: 0 .5em 1em #0006;
+	}
+	body:not(.open) #sidebar { display: none; }
+	#main { overflow-y: auto; }
+	#code { height: 6em; }
+	#args, #stdin { height: 3.5em; }
+	#output { flex: none; min-height: 8em; }
+	td { padding: .35em .4em .35em 0; }
+	#complete { max-height: 10em; }
+}
 </style>
 </head>
 <body>
@@ -149,6 +173,7 @@ label { color: var(--muted); }
 
 <div id="main">
 	<div id="top">
+		<button id="symbols" type="button">Symbols</button>
 		<button id="theme" type="button">Dark mode</button>
 		<button id="about-link" type="button">About</button>
 	</div>
@@ -176,9 +201,10 @@ label { color: var(--muted); }
 	<p>Jelly is a programming language designed for code golf: writing programs
 	in as few characters as possible. Each symbol is a whole operation, so useful
 	programs often fit in a handful of characters.</p>
-	<p>Type a program on the right and press Run. The list on the left is every
-	symbol the language has; click one to insert it, or type <code>\</code>
-	followed by a name to search from the editor.</p>
+	<p>Type a program in the editor and press Run. The symbol list — in the
+	sidebar, or behind the Symbols button on a narrow screen — is every symbol
+	the language has; click one to insert it, or type <code>\</code> followed by
+	a name to search from the editor.</p>
 	<p>Everything runs inside your browser. Nothing is sent to a server.</p>
 	<p><a href="https://github.com/lynn/jelly">github.com/lynn/jelly</a></p>
 	<form method="dialog"><button>Close</button></form>
@@ -296,6 +322,7 @@ function close() {
 function insert(text) {
 	const start = code.selectionStart, end = code.selectionEnd;
 	code.setRangeText(text, start, end, 'end');
+	document.body.classList.remove('open');
 	code.focus();
 	count();
 }
@@ -468,6 +495,11 @@ $('theme').onclick = () => {
 
 $('about-link').onclick = () => $('about').showModal();
 
+$('symbols').onclick = () => {
+	const open = document.body.classList.toggle('open');
+	if (open) search.focus();
+};
+
 search.oninput = () => render(search.value);
 code.oninput = () => { count(); suggest(); };
 code.onclick = suggest;
@@ -495,7 +527,14 @@ document.onkeydown = event => {
 	if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
 		event.preventDefault();
 		run();
+	} else if (event.key === 'Escape') {
+		document.body.classList.remove('open');
 	}
+};
+
+// Anywhere outside the dropped-down sidebar dismisses it.
+document.onpointerdown = event => {
+	if (!event.target.closest?.('#sidebar, #symbols')) document.body.classList.remove('open');
 };
 count();
 </script>
